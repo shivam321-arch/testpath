@@ -68,7 +68,7 @@ export async function onRequestPost({ request, env }) {
 
   // main model first; if it is slow or busy, fall back to the lighter, faster model.
   // Cloudflare stops a request after ~100 s, so each try has its own time limit.
-  const models = [[env.GEMINI_MODEL || "gemini-flash-latest", 50000], [env.GEMINI_FALLBACK_MODEL || "gemini-flash-lite-latest", 40000]];
+  const models = [[env.GEMINI_MODEL || "gemini-flash-latest", 30000], [env.GEMINI_FALLBACK_MODEL || "gemini-flash-lite-latest", 55000]];
   const base = { contents: [{ role: "user", parts: [{ text: prompt }] }],
                  generationConfig: { temperature: 0.2, responseMimeType: "application/json", maxOutputTokens: 6000 } };
   let lastError = "Please try again.", lastStatus = 502;

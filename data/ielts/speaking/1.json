@@ -1,0 +1,49 @@
+{
+  "id": "ielts-speaking-1",
+  "exam": "ielts",
+  "section": "speaking",
+  "number": 1,
+  "title": "IELTS Speaking · Practice Test 1",
+  "minutes": 14,
+  "parts": [
+    {
+      "n": 1,
+      "title": "Part 1 · Introduction and interview",
+      "note": "The examiner asks about familiar topics. Answer in 2–3 sentences. About 4–5 minutes.",
+      "answerSeconds": 35,
+      "questions": [
+        "Let's talk about where you live. Do you live in a house or an apartment?",
+        "What do you like most about the area where you live?",
+        "Is there anything you would like to change about your hometown?",
+        "Now let's talk about reading. How often do you read books?",
+        "What kind of books did you enjoy when you were a child?",
+        "Do you prefer reading on paper or on a screen? Why?"
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Part 2 · Long turn",
+      "note": "You have one minute to prepare, then speak for up to two minutes.",
+      "prepSeconds": 60,
+      "answerSeconds": 120,
+      "cueCard": {
+        "topic": "Describe a skill you learned that you think is useful.",
+        "points": ["what the skill is", "when and how you learned it", "how often you use it", "and explain why you think this skill is useful."]
+      },
+      "followUp": "Do you think you will learn any related skills in the future?"
+    },
+    {
+      "n": 3,
+      "title": "Part 3 · Discussion",
+      "note": "Longer, more abstract questions. Give reasons and examples. About 4–5 minutes.",
+      "answerSeconds": 60,
+      "questions": [
+        "Which skills do you think are most important for young people to learn today?",
+        "Should schools teach practical skills, such as cooking or managing money? Why or why not?",
+        "Do you think people learn skills better from a teacher or from the internet?",
+        "Some people say that technology is making traditional skills disappear. Do you agree?",
+        "How might the skills that employers need change in the next twenty years?"
+      ]
+    }
+  ]
+}

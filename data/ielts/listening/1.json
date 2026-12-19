@@ -1,0 +1,204 @@
+{
+  "id": "ielts-listening-1",
+  "exam": "ielts",
+  "section": "listening",
+  "number": 1,
+  "title": "IELTS Listening · Practice Test 1",
+  "minutes": 30,
+  "reviewMinutes": 2,
+  "parts": [
+    {
+      "title": "Part 1",
+      "intro": "You will hear a man phoning a sports club to ask about membership.",
+      "previewSeconds": 30,
+      "voices": { "A": "female", "B": "male" },
+      "script": [
+        ["A", "Good morning, Riverside Sports Club, Emma speaking. How can I help?"],
+        ["B", "Oh, hello. I'm calling because my wife and I are thinking of joining the club, and I'd like some information about membership."],
+        ["A", "Of course. Can I take a few details first, so I can send you the forms afterwards?"],
+        ["B", "Yes, that's fine."],
+        ["A", "Could I have your name, please?"],
+        ["B", "It's Daniel Whitfield."],
+        ["A", "Could you spell the surname for me?"],
+        ["B", "Sure. W, H, I, T, F, I, E, L, D."],
+        ["A", "Thank you. And your address?"],
+        ["B", "We live at 24 Marsh Road. That's M, A, R, S, H."],
+        ["A", "Marsh Road. And the postcode?"],
+        ["B", "It's B S 7, 4 K D."],
+        ["A", "B S 7, 4 K D. Lovely. And a contact phone number?"],
+        ["B", "My mobile is the best. It's 0 7 9 8 3, then 5 5 2, 6 1 0."],
+        ["A", "So that's 07983 552610."],
+        ["B", "That's right."],
+        ["A", "Now, what kind of membership were you thinking of? We have individual, couple and family memberships."],
+        ["B", "Well, I was going to say couple, but actually our two children would love to come too, so I think the family one would be best."],
+        ["A", "Good choice, because the family membership includes the children's classes. And what is your main interest? Most people come for the gym or the tennis courts."],
+        ["B", "I do play a bit of tennis, but really what we all enjoy most is swimming. That's the main reason we want to join."],
+        ["A", "Our pool is very popular. When would you usually come? Weekday evenings are very busy."],
+        ["B", "We both work late, so evenings are difficult. I think Saturday mornings would suit us. Sunday mornings the children have football."],
+        ["A", "Saturday mornings, then. The family membership normally costs 45 pounds a month, but there's an offer at the moment, so it's 38 pounds a month for the first year."],
+        ["B", "38 pounds. That's very reasonable."],
+        ["A", "When you come in to register, please bring some proof of address, and a photo for each person, because we print it on the membership card."],
+        ["B", "A photo for each of us. OK. Do we need to bring the payment details as well?"],
+        ["A", "No, you can set that up online. Oh, and one last question. How did you hear about us? Was it our website?"],
+        ["B", "No, actually I saw your advert in the local newspaper last week."],
+        ["A", "That's great, thank you. I'll email the forms to you today."]
+      ],
+      "groups": [
+        {
+          "instructions": "Questions 1–10. Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+          "type": "gap",
+          "heading": "Riverside Sports Club – Membership enquiry",
+          "questions": [
+            { "n": 1, "text": "Name: Daniel ________", "answer": ["Whitfield"], "why": "He spells the surname W-H-I-T-F-I-E-L-D." },
+            { "n": 2, "text": "Address: 24 ________ Road", "answer": ["Marsh"], "why": "\"We live at 24 Marsh Road. That's M, A, R, S, H.\"" },
+            { "n": 3, "text": "Postcode: ________", "answer": ["BS7 4KD", "BS74KD"], "why": "\"It's B S 7, 4 K D.\"" },
+            { "n": 4, "text": "Mobile: 07983 ________", "answer": ["552610", "552 610"], "why": "\"0 7 9 8 3, then 5 5 2, 6 1 0.\"" },
+            { "n": 5, "text": "Type of membership: ________", "answer": ["family"], "why": "He first says couple, then changes to family. Listen for the final choice." },
+            { "n": 6, "text": "Main interest: ________", "answer": ["swimming"], "why": "Tennis is a distractor: \"what we all enjoy most is swimming\"." },
+            { "n": 7, "text": "Preferred time: ________ mornings", "answer": ["Saturday", "Saturdays"], "why": "Evenings and Sunday mornings are ruled out." },
+            { "n": 8, "text": "Monthly cost for first year: £________", "answer": ["38"], "why": "£45 is the normal price; the offer is £38." },
+            { "n": 9, "text": "Bring proof of address and a ________ for each person", "answer": ["photo", "photograph", "photos", "photographs"], "why": "\"a photo for each person\"." },
+            { "n": 10, "text": "Heard about the club from: ________", "answer": ["newspaper", "local newspaper", "newspaper advert"], "why": "The website is a distractor: \"I saw your advert in the local newspaper\"." }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part 2",
+      "intro": "You will hear a guide talking to visitors at a community centre.",
+      "previewSeconds": 30,
+      "voices": { "A": "female" },
+      "script": [
+        ["A", "Good afternoon everyone, and welcome to the Greenfield Community Centre. I'm Lucy, and I'll be showing you around today."],
+        ["A", "Many people assume that this building used to be a school, because it's next to the primary school. In fact, it was built in 1890 as a factory that made furniture, and it closed in the 1970s."],
+        ["A", "The renovation cost just over two million pounds. The local council gave us the land, and some local businesses donated equipment, but most of the money came from a national lottery grant."],
+        ["A", "Now, practical information. The café on the ground floor serves hot meals and snacks. It's open every day of the week except Mondays, when we clean the kitchen."],
+        ["A", "On Saturdays we run activities for children, such as drama and craft. These are free for members' children. Non-members pay a small fee of three pounds per session."],
+        ["A", "If you come by car, there's a car park behind the building. Parking is free for up to two hours. After that you need to buy a ticket from the machine, not from reception."],
+        ["A", "Let me tell you where everything is. As you come through the main entrance, the children's play area is straight away on your right, in the east wing of the ground floor."],
+        ["A", "The meeting rooms, which local groups can book, are on the other side of the ground floor, in the west wing."],
+        ["A", "Go up the stairs to the first floor and you'll find the art studio. It has big windows, so the light is perfect for painting."],
+        ["A", "The computer room used to be on the first floor too, but we moved it up to the second floor last year, because it was too noisy next to the studio."],
+        ["A", "And finally, the gym. A lot of visitors expect it in the outdoor building, but that's just storage. The gym is actually in the basement, where the floor is strong enough for the heavy machines."],
+        ["A", "Right, let's start with the café."]
+      ],
+      "groups": [
+        {
+          "instructions": "Questions 11–15. Choose the correct letter, A, B or C.",
+          "type": "mcq",
+          "questions": [
+            { "n": 11, "text": "The building was originally", "options": ["A a school.", "B a factory.", "C a library."], "answer": ["B"], "why": "\"it was built in 1890 as a factory that made furniture\"." },
+            { "n": 12, "text": "Most of the money for the renovation came from", "options": ["A the local council.", "B a national lottery grant.", "C local businesses."], "answer": ["B"], "why": "The council gave land and businesses gave equipment, but \"most of the money came from a national lottery grant\"." },
+            { "n": 13, "text": "The café is open", "options": ["A every day.", "B on weekdays only.", "C every day except Mondays."], "answer": ["C"], "why": "\"open every day of the week except Mondays\"." },
+            { "n": 14, "text": "Saturday children's activities are", "options": ["A free for members' children.", "B half price for members.", "C free for all children under twelve."], "answer": ["A"], "why": "\"These are free for members' children.\"" },
+            { "n": 15, "text": "Visitors who park for more than two hours must", "options": ["A pay at reception.", "B buy a ticket from a machine.", "C park on the street."], "answer": ["B"], "why": "\"buy a ticket from the machine, not from reception\"." }
+          ]
+        },
+        {
+          "instructions": "Questions 16–20. Where are these places in the community centre? Choose FIVE answers from the list and write the correct letter, A–F.",
+          "type": "select",
+          "options": ["A ground floor, east wing", "B ground floor, west wing", "C first floor", "D second floor", "E basement", "F outdoor building"],
+          "questions": [
+            { "n": 16, "text": "art studio", "answer": ["C"], "why": "\"Go up the stairs to the first floor and you'll find the art studio.\"" },
+            { "n": 17, "text": "gym", "answer": ["E"], "why": "The outdoor building is storage; \"The gym is actually in the basement\"." },
+            { "n": 18, "text": "computer room", "answer": ["D"], "why": "It moved from the first floor \"up to the second floor last year\"." },
+            { "n": 19, "text": "meeting rooms", "answer": ["B"], "why": "\"on the other side of the ground floor, in the west wing\"." },
+            { "n": 20, "text": "children's play area", "answer": ["A"], "why": "\"in the east wing of the ground floor\"." }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part 3",
+      "intro": "You will hear two students, Maya and Tom, discussing their research project.",
+      "previewSeconds": 30,
+      "voices": { "A": "female", "B": "male" },
+      "script": [
+        ["A", "So Tom, we need to finish planning the presentation for our project on plastic waste in the canteen."],
+        ["B", "Right. Our tutor will probably ask why we chose this topic. She did suggest a few environmental topics, but that wasn't really the reason, was it?"],
+        ["A", "No. It was because we both kept noticing how many plastic cups were thrown away every lunchtime. That's what got us started."],
+        ["B", "And the previous research was mostly about supermarkets, so there wasn't much on universities anyway."],
+        ["A", "OK. Then the survey. We planned to get two hundred responses."],
+        ["B", "But in the end a hundred and twenty students completed it, so that's the number we report. The fifty were just the ones we interviewed afterwards."],
+        ["A", "What surprised you most in the results? I expected students to complain about the cost of reusable cups."],
+        ["B", "So did I, but only a few did. The really surprising thing was that most students had no idea there were recycling bins in the canteen at all."],
+        ["A", "Yes, that was amazing. And the staff were already keen to change things, which we sort of expected."],
+        ["B", "Now, looking at the report, I'm a bit worried. The literature review is fine, and I like our conclusion, but I think our methodology section is the weakest part. We don't explain how we chose the students."],
+        ["A", "Fair point. We can fix that. How should we begin the presentation? I thought about a short video."],
+        ["B", "Videos often don't work in that room. Or we could start with some statistics."],
+        ["A", "Statistics at the very start can be boring. What about asking the audience a question, like how many cups they think are thrown away each day?"],
+        ["B", "Yes, I like that. Let's start with the question."],
+        ["A", "Now, who does what? I'll contact the canteen manager, because I've met her before."],
+        ["B", "Great. I'm happy to design the slides, I enjoy that."],
+        ["A", "And the written summary for the handout, shall we do that together?"],
+        ["B", "Yes, let's write that together. Could you check the references? You're more careful than me."],
+        ["A", "Sure, I'll check them. And we both need to practise the timing, so let's rehearse together on Thursday."],
+        ["B", "Perfect."]
+      ],
+      "groups": [
+        {
+          "instructions": "Questions 21–25. Choose the correct letter, A, B or C.",
+          "type": "mcq",
+          "questions": [
+            { "n": 21, "text": "Why did the students choose this topic?", "options": ["A Their tutor suggested it.", "B They had noticed the problem themselves.", "C There was a lot of previous research on it."], "answer": ["B"], "why": "\"we both kept noticing how many plastic cups were thrown away\"." },
+            { "n": 22, "text": "How many students completed the survey?", "options": ["A 50", "B 120", "C 200"], "answer": ["B"], "why": "200 was planned and 50 were interviewed; 120 completed the survey." },
+            { "n": 23, "text": "What surprised the students most?", "options": ["A Students did not know about the recycling bins.", "B Staff wanted to make changes.", "C Students complained about the cost of reusable cups."], "answer": ["A"], "why": "\"most students had no idea there were recycling bins\"." },
+            { "n": 24, "text": "Tom thinks the weakest part of the report is the", "options": ["A literature review.", "B methodology.", "C conclusion."], "answer": ["B"], "why": "\"I think our methodology section is the weakest part.\"" },
+            { "n": 25, "text": "They decide to begin the presentation with", "options": ["A a short video.", "B some statistics.", "C a question for the audience."], "answer": ["C"], "why": "\"Let's start with the question.\"" }
+          ]
+        },
+        {
+          "instructions": "Questions 26–30. Who will do each task? Write A if Maya will do it, B if Tom will do it, C if they will do it together.",
+          "type": "select",
+          "options": ["A Maya", "B Tom", "C both together"],
+          "questions": [
+            { "n": 26, "text": "contact the canteen manager", "answer": ["A"], "why": "Maya: \"I'll contact the canteen manager\"." },
+            { "n": 27, "text": "design the slides", "answer": ["B"], "why": "Tom: \"I'm happy to design the slides\"." },
+            { "n": 28, "text": "write the summary for the handout", "answer": ["C"], "why": "\"let's write that together\"." },
+            { "n": 29, "text": "check the references", "answer": ["A"], "why": "Tom asks Maya and she agrees: \"I'll check them\"." },
+            { "n": 30, "text": "rehearse the timing", "answer": ["C"], "why": "\"let's rehearse together on Thursday\"." }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Part 4",
+      "intro": "You will hear part of a lecture about bees.",
+      "previewSeconds": 30,
+      "voices": { "A": "male" },
+      "script": [
+        ["A", "Today I want to talk about bees, and why they matter so much to people."],
+        ["A", "Bees are pollinators. When they move from flower to flower, they carry pollen that allows plants to produce seeds and fruit. It's estimated that about one third of the food we eat depends on pollinators like bees."],
+        ["A", "Honeybees are remarkable communicators. When a bee finds a good group of flowers, it returns to the hive and performs a kind of dance. The direction and length of the dance tell the other bees where the flowers are."],
+        ["A", "But honeybees are not the only important species. Wild bees, such as bumblebees, have a thick, hairy body. This means they can fly in cold weather, when honeybees usually stay inside the hive."],
+        ["A", "Unfortunately, bee numbers are falling in many countries. There are three main threats. The first is the loss of habitat. As farms get bigger and towns expand, the wild areas where bees nest and feed are disappearing."],
+        ["A", "The second threat is the use of pesticides, chemicals that farmers spray to kill insects that damage crops. Some of these chemicals harm bees as well."],
+        ["A", "The third is disease. In particular, a tiny parasite called the varroa mite attacks honeybee colonies and can destroy them completely."],
+        ["A", "So what can be done? On farms, one successful idea is to plant strips of wildflowers along the edges of fields. These give bees food throughout the summer."],
+        ["A", "In cities, you might be surprised to hear that bees often do very well. Parks help, but rooftop gardens in particular have become an important source of food for urban bees."],
+        ["A", "Ordinary citizens can help too. One of the simplest things is not to cut the grass so often, so that small flowers like clover and dandelions have time to grow."],
+        ["A", "Finally, scientists are learning more about bee behaviour using new technology. Researchers now attach tiny sensors to the backs of bees, which allow them to track exactly where each bee flies."],
+        ["A", "Next week we'll look at the results of some of this research."]
+      ],
+      "groups": [
+        {
+          "instructions": "Questions 31–40. Complete the notes below. Write ONE WORD ONLY for each answer.",
+          "type": "gap",
+          "heading": "Bees and pollination",
+          "questions": [
+            { "n": 31, "text": "About one third of the ________ we eat depends on pollinators.", "answer": ["food"], "why": "\"about one third of the food we eat depends on pollinators\"." },
+            { "n": 32, "text": "Honeybees show where flowers are by performing a ________.", "answer": ["dance"], "why": "\"performs a kind of dance\"." },
+            { "n": 33, "text": "Bumblebees can fly in ________ weather.", "answer": ["cold"], "why": "\"they can fly in cold weather\"." },
+            { "n": 34, "text": "Threat 1: loss of ________", "answer": ["habitat", "habitats"], "why": "\"The first is the loss of habitat.\"" },
+            { "n": 35, "text": "Threat 2: use of ________", "answer": ["pesticides", "pesticide"], "why": "\"the use of pesticides\"." },
+            { "n": 36, "text": "Threat 3: a parasite called the varroa ________", "answer": ["mite"], "why": "\"a tiny parasite called the varroa mite\"." },
+            { "n": 37, "text": "Farmers plant strips of ________ beside fields.", "answer": ["wildflowers", "wildflower", "wild flowers"], "why": "\"plant strips of wildflowers along the edges of fields\"." },
+            { "n": 38, "text": "In cities, ________ gardens are an important food source.", "answer": ["rooftop", "roof"], "why": "\"rooftop gardens in particular\"." },
+            { "n": 39, "text": "Citizens can avoid cutting the ________ too often.", "answer": ["grass"], "why": "\"not to cut the grass so often\"." },
+            { "n": 40, "text": "Researchers attach tiny ________ to bees to track them.", "answer": ["sensors", "sensor"], "why": "\"attach tiny sensors to the backs of bees\"." }
+          ]
+        }
+      ]
+    }
+  ]
+}

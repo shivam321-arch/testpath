@@ -1,0 +1,503 @@
+{
+ "id": "ielts-reading-1",
+ "exam": "ielts",
+ "section": "reading",
+ "number": 1,
+ "title": "IELTS Academic Reading · Practice Test 1",
+ "minutes": 60,
+ "parts": [
+  {
+   "title": "Passage 1",
+   "intro": "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1.",
+   "passageTitle": "The Long Road to the Modern Bicycle",
+   "passage": [
+    "The bicycle is so familiar today that it is easy to forget how recently it was invented, and how many strange forms it took before reaching its present shape. Unlike the steam engine or the telephone, the bicycle has no single inventor. Instead, it developed over roughly seventy years through the experiments of engineers, blacksmiths and enthusiastic amateurs in several European countries.",
+    "Most historians trace its beginnings to 1817, when Karl von Drais, a German civil servant, demonstrated a machine he called the Laufmaschine, or 'running machine'. It had two wheels in a line and a wooden frame, but no pedals. The rider sat on the frame and pushed against the ground with his feet. Drais claimed that it allowed him to travel faster than a horse-drawn carriage on good roads. Some writers have suggested that he was motivated by a shortage of horses after a disastrous harvest in 1816, although there is little direct evidence for this. The machine became briefly fashionable among wealthy young men in Germany, France and Britain, but it was banned from pavements in several cities after collisions with pedestrians, and interest soon faded.",
+    "For the next forty years, inventors concentrated on three- and four-wheeled machines, which were more stable but very heavy. The next major step came in France in the 1860s, when pedals were attached directly to the front wheel. This machine, known as the velocipede, became a craze in Paris, and riding schools opened in which customers paid to learn how to balance. However, its iron-covered wooden wheels made every journey uncomfortable, and in Britain it gained the nickname 'boneshaker'.",
+    "Because the pedals turned the front wheel directly, the only way to go faster was to make that wheel larger. The result, in the 1870s, was the high-wheeler, often called the 'penny-farthing' after the largest and smallest British coins of the time. Its front wheel could be more than 1.5 metres in diameter. Solid rubber tyres made the ride smoother, and the machine was surprisingly fast. But the rider sat high above the ground, and if the front wheel hit a stone, he could be thrown forward over the handlebars. Riding a penny-farthing was therefore largely a sport for athletic young men, and women, whose long skirts made mounting almost impossible, were effectively excluded.",
+    "The solution was the so-called 'safety bicycle', which appeared in England in the mid-1880s. Its two wheels were of equal size, and a chain connected the pedals to the rear wheel. Because the chain could turn the rear wheel faster than the pedals, a large wheel was no longer needed for speed. The Rover, produced by John Kemp Starley in 1885, is usually described as the first commercially successful design of this type. Three years later, the Scottish vet John Boyd Dunlop developed a practical air-filled tyre, originally for his son's tricycle. Combined with the safety frame, the pneumatic tyre made cycling comfortable for the first time.",
+    "The effects on society were considerable. In the 1890s, a bicycle boom swept through Europe and North America. For the first time, ordinary working people had a cheap means of personal transport, and could travel to look for work or visit relatives in neighbouring towns. The bicycle also played a part in changing attitudes towards women. Many women adopted shorter skirts or 'rational dress' so that they could ride, and some campaigners for women's rights described the bicycle as a symbol of independence. Cyclists' organisations also began to demand better roads, a campaign that was later taken up by motorists.",
+    "Remarkably, the basic design of the safety bicycle has changed very little since the 1890s. Modern bicycles use lighter materials such as aluminium and carbon fibre, and gears allow riders to climb steep hills, but a cyclist from 1895 would recognise almost every part of a bicycle sold today."
+   ],
+   "groups": [
+    {
+     "instructions": "Questions 1–7. Do the following statements agree with the information given in Reading Passage 1? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+     "type": "select",
+     "options": [
+      "TRUE",
+      "FALSE",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "n": 1,
+       "text": "The bicycle was the work of one particular inventor.",
+       "answer": [
+        "FALSE"
+       ],
+       "why": "Paragraph 1: \"the bicycle has no single inventor\"."
+      },
+      {
+       "n": 2,
+       "text": "Drais's machine was powered by the rider's feet touching the ground.",
+       "answer": [
+        "TRUE"
+       ],
+       "why": "\"pushed against the ground with his feet\"."
+      },
+      {
+       "n": 3,
+       "text": "It has been proved that a lack of horses led Drais to build his machine.",
+       "answer": [
+        "FALSE"
+       ],
+       "why": "\"there is little direct evidence for this\" – it was only suggested."
+      },
+      {
+       "n": 4,
+       "text": "The Laufmaschine was forbidden on pavements in some cities.",
+       "answer": [
+        "TRUE"
+       ],
+       "why": "\"it was banned from pavements in several cities\"."
+      },
+      {
+       "n": 5,
+       "text": "Riding schools for the velocipede were free of charge.",
+       "answer": [
+        "FALSE"
+       ],
+       "why": "\"customers paid to learn how to balance\"."
+      },
+      {
+       "n": 6,
+       "text": "The penny-farthing was more expensive than the velocipede.",
+       "answer": [
+        "NOT GIVEN"
+       ],
+       "why": "The name comes from coins, but prices of the machines are never compared."
+      },
+      {
+       "n": 7,
+       "text": "Dunlop first designed his tyre for a child's vehicle.",
+       "answer": [
+        "TRUE"
+       ],
+       "why": "\"originally for his son's tricycle\"."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 8–13. Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "type": "gap",
+     "questions": [
+      {
+       "n": 8,
+       "text": "Between Drais and the velocipede, inventors mainly worked on machines with three or four wheels, which were stable but ________.",
+       "answer": [
+        "very heavy",
+        "heavy"
+       ],
+       "why": "\"more stable but very heavy\"."
+      },
+      {
+       "n": 9,
+       "text": "In Britain, the uncomfortable velocipede was called the '________'.",
+       "answer": [
+        "boneshaker"
+       ],
+       "why": "\"it gained the nickname 'boneshaker'\"."
+      },
+      {
+       "n": 10,
+       "text": "On a penny-farthing, hitting a ________ could throw the rider over the handlebars.",
+       "answer": [
+        "stone"
+       ],
+       "why": "\"if the front wheel hit a stone\"."
+      },
+      {
+       "n": 11,
+       "text": "Women rarely rode penny-farthings because of their ________.",
+       "answer": [
+        "long skirts",
+        "skirts"
+       ],
+       "why": "\"whose long skirts made mounting almost impossible\"."
+      },
+      {
+       "n": 12,
+       "text": "In the safety bicycle, a ________ linked the pedals to the back wheel.",
+       "answer": [
+        "chain"
+       ],
+       "why": "\"a chain connected the pedals to the rear wheel\"."
+      },
+      {
+       "n": 13,
+       "text": "Cyclists' organisations campaigned for ________, an aim later shared by drivers.",
+       "answer": [
+        "better roads"
+       ],
+       "why": "\"began to demand better roads, a campaign that was later taken up by motorists\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Passage 2",
+   "intro": "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2.",
+   "passageTitle": "Cities That Make Their Own Weather",
+   "passage": [
+    "A  On a still summer evening, the centre of a large city can be several degrees warmer than the countryside only a few kilometres away. This effect, known as the urban heat island, was first described in the early nineteenth century by Luke Howard, an amateur scientist who recorded temperatures in and around London. Today it has been measured in cities on every continent, and in some cases the difference can exceed 10°C at night.",
+    "B  The causes are now well understood. Dark surfaces such as asphalt roads and roofs absorb a large share of the sunlight that falls on them and release the heat slowly after sunset. Concrete and brick buildings act like storage heaters in the same way. At the same time, cities have far fewer trees and areas of open soil than rural land. In the countryside, plants release water vapour through their leaves, a process that cools the surrounding air, much as sweating cools the human body. In a city centre, this natural cooling is largely missing.",
+    "C  Human activity adds to the problem. Cars, factories and air-conditioning units all release waste heat directly into the streets. Ironically, the hotter a city becomes, the more people turn on their air conditioners, which in turn pump more hot air outside. Tall buildings also block the wind and trap heat between them, particularly in narrow streets, where warm air cannot easily escape upwards.",
+    "D  The consequences can be serious. During heatwaves, death rates rise sharply, especially among elderly people and those with heart or lung conditions. A study of a European heatwave in 2003 estimated that tens of thousands of extra deaths occurred, many of them in cities. Higher temperatures also speed up the chemical reactions that produce ground-level ozone, a pollutant that irritates the lungs. Electricity demand peaks as air conditioning is used, raising costs and, where power comes from fossil fuels, increasing carbon emissions.",
+    "E  Fortunately, cities are not powerless. One of the simplest measures is to make surfaces lighter in colour. Roofs painted white can reflect most of the sunlight that strikes them, and experiments in several cities have shown that such 'cool roofs' reduce the temperature inside the building as well as outside. Some cities have also tested lighter-coloured road surfaces, although these can create glare for drivers.",
+    "F  Increasing greenery is another strategy. Trees cool streets both by providing shade and by releasing water vapour. Researchers in one Australian city found that streets with large trees were up to 6°C cooler at ground level than similar streets without them. Green roofs, covered with plants, and small 'pocket parks' between buildings can also help, and they bring additional benefits, such as absorbing rainwater and providing habitats for birds and insects. However, trees take decades to reach full size, and they need water and maintenance, which some city budgets struggle to provide. For this reason, many planners argue that a combination of approaches is needed, rather than relying on a single solution."
+   ],
+   "groups": [
+    {
+     "instructions": "Questions 14–19. Reading Passage 2 has six paragraphs, A–F. Choose the correct heading for each paragraph from the list of headings below.",
+     "type": "select",
+     "options": [
+      "i Measuring temperatures at night",
+      "ii How people's actions make cities warmer",
+      "iii A phenomenon recorded worldwide",
+      "iv Using plants and their limitations",
+      "v Heat-storing materials and missing natural cooling",
+      "vi The dangers to health and resources",
+      "vii Changing the colour of the city",
+      "viii The history of air conditioning"
+     ],
+     "questions": [
+      {
+       "n": 14,
+       "text": "Paragraph A",
+       "answer": [
+        "iii"
+       ],
+       "why": "It defines the effect and says it has been measured on every continent."
+      },
+      {
+       "n": 15,
+       "text": "Paragraph B",
+       "answer": [
+        "v"
+       ],
+       "why": "Dark surfaces and buildings store heat, and cities lack the cooling that plants provide."
+      },
+      {
+       "n": 16,
+       "text": "Paragraph C",
+       "answer": [
+        "ii"
+       ],
+       "why": "Cars, factories and air conditioners add waste heat."
+      },
+      {
+       "n": 17,
+       "text": "Paragraph D",
+       "answer": [
+        "vi"
+       ],
+       "why": "Deaths, pollution and electricity demand."
+      },
+      {
+       "n": 18,
+       "text": "Paragraph E",
+       "answer": [
+        "vii"
+       ],
+       "why": "White roofs and lighter roads."
+      },
+      {
+       "n": 19,
+       "text": "Paragraph F",
+       "answer": [
+        "iv"
+       ],
+       "why": "Trees and green roofs help, but take decades and need money."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 20–23. Choose the correct letter, A, B, C or D.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 20,
+       "text": "Luke Howard is mentioned because he",
+       "options": [
+        "A was a professional weather forecaster.",
+        "B was the first person to describe the effect.",
+        "C measured temperatures in many cities.",
+        "D explained why cities are warmer."
+       ],
+       "answer": [
+        "B"
+       ],
+       "why": "\"first described in the early nineteenth century by Luke Howard\"; he was an amateur and studied only London."
+      },
+      {
+       "n": 21,
+       "text": "According to the writer, air conditioning",
+       "options": [
+        "A has reduced deaths during heatwaves.",
+        "B makes the outside air hotter.",
+        "C is mainly used in factories.",
+        "D is less common in cities with tall buildings."
+       ],
+       "answer": [
+        "B"
+       ],
+       "why": "\"pump more hot air outside\"."
+      },
+      {
+       "n": 22,
+       "text": "Narrow streets are a problem because",
+       "options": [
+        "A they receive more sunlight.",
+        "B there is no room for trees.",
+        "C warm air cannot rise away easily.",
+        "D traffic moves more slowly."
+       ],
+       "answer": [
+        "C"
+       ],
+       "why": "\"warm air cannot easily escape upwards\"."
+      },
+      {
+       "n": 23,
+       "text": "One disadvantage of lighter road surfaces is that they",
+       "options": [
+        "A wear out quickly.",
+        "B are expensive to produce.",
+        "C can dazzle drivers.",
+        "D absorb more rainwater."
+       ],
+       "answer": [
+        "C"
+       ],
+       "why": "\"these can create glare for drivers\"."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 24–26. Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+     "type": "gap",
+     "heading": "Trees and green spaces",
+     "questions": [
+      {
+       "n": 24,
+       "text": "Trees lower street temperatures by giving ________ and releasing water vapour.",
+       "answer": [
+        "shade"
+       ],
+       "why": "\"both by providing shade and by releasing water vapour\"."
+      },
+      {
+       "n": 25,
+       "text": "Green roofs and pocket parks also absorb ________ and support wildlife.",
+       "answer": [
+        "rainwater"
+       ],
+       "why": "\"absorbing rainwater and providing habitats\"."
+      },
+      {
+       "n": 26,
+       "text": "Because trees need water and ________, some cities find them hard to pay for.",
+       "answer": [
+        "maintenance"
+       ],
+       "why": "\"they need water and maintenance, which some city budgets struggle to provide\"."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Passage 3",
+   "intro": "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.",
+   "passageTitle": "Why We Sleep on It",
+   "passage": [
+    "For most of history, sleep was regarded as a passive state, a simple absence of waking activity during which the body rested and the mind switched off. Over the past hundred years, however, scientists have shown that the sleeping brain is anything but idle. One of the most important discoveries is that sleep plays an active role in memory, helping to strengthen and reorganise what we have learned during the day.",
+    "Early evidence came from a modest experiment in 1924. Two American psychologists, John Jenkins and Karl Dallenbach, asked students to memorise lists of nonsense syllables and then tested them after intervals of one to eight hours. When the students had slept during the interval, they remembered considerably more than when they had stayed awake. Jenkins and Dallenbach concluded that sleep protected memories from interference by new experiences. This explanation was reasonable, but it treated sleep only as a kind of shelter. It did not suggest that sleep might actually improve memory.",
+    "That idea gained ground after the discovery of distinct stages of sleep in the 1950s. Researchers recording electrical activity in the brain found that a night's sleep consists of repeated cycles, each lasting roughly ninety minutes. In deep, or slow-wave, sleep, brain waves become large and slow. In rapid eye movement (REM) sleep, by contrast, the brain becomes highly active, and this is when most vivid dreams occur. Different stages appear to support different kinds of memory. Slow-wave sleep seems particularly important for facts and events, while REM sleep has been linked to skills and to emotional memories.",
+    "A key mechanism was revealed by studies of rats in the 1990s. When a rat explores a maze, particular cells in a part of the brain called the hippocampus fire in a pattern that corresponds to its route. Researchers found that the same pattern was repeated, at high speed, while the rat slept afterwards. This 'replay' is thought to transfer information from the hippocampus, which stores memories temporarily, to the outer layer of the brain, where they can be kept for the long term. Similar replay has since been observed in human brain recordings.",
+    "In my view, the most striking finding is that sleep does more than preserve memories: it can help us to see patterns that we missed while awake. In a well-known experiment published in 2004, volunteers solved number problems that contained a hidden shortcut. After a night's sleep, more than twice as many participants discovered the shortcut as those who had spent the same period awake. It is tempting to conclude that sleep makes people more creative in general, but I believe the evidence is not yet strong enough to support such a broad claim; what has been shown is that sleep helps people to find structure in information they have already studied.",
+    "These findings have obvious practical implications, particularly for students. Staying up all night before an examination may seem efficient, but research suggests it is counterproductive, since information that is not consolidated during sleep is more easily lost. Some scientists are now experimenting with ways of strengthening memory during sleep, for example by playing quiet sounds that were associated with learning earlier in the day. Such techniques have produced small improvements in laboratory settings. Personally, I am doubtful that they will be useful in everyday life in the near future, because they require careful control of sleep stages that is difficult to achieve at home.",
+    "Many questions remain. We still do not fully understand why we dream, or whether dreams themselves contribute to memory. Nor is it clear how much sleep different people need for the best results. What is certain is that the old view of sleep as wasted time is no longer tenable. A good night's sleep is not a break from learning; it is part of the learning process itself."
+   ],
+   "groups": [
+    {
+     "instructions": "Questions 27–31. Choose the correct letter, A, B, C or D.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 27,
+       "text": "What did Jenkins and Dallenbach believe about sleep?",
+       "options": [
+        "A It improved the quality of memories.",
+        "B It prevented new experiences from disturbing memories.",
+        "C It helped students learn nonsense syllables faster.",
+        "D It was needed only after long periods of study."
+       ],
+       "answer": [
+        "B"
+       ],
+       "why": "\"sleep protected memories from interference by new experiences\"."
+      },
+      {
+       "n": 28,
+       "text": "According to the passage, each sleep cycle lasts about",
+       "options": [
+        "A one hour.",
+        "B ninety minutes.",
+        "C two hours.",
+        "D eight hours."
+       ],
+       "answer": [
+        "B"
+       ],
+       "why": "\"each lasting roughly ninety minutes\"."
+      },
+      {
+       "n": 29,
+       "text": "REM sleep has been connected with",
+       "options": [
+        "A facts and events.",
+        "B large, slow brain waves.",
+        "C skills and emotional memories.",
+        "D the absence of dreams."
+       ],
+       "answer": [
+        "C"
+       ],
+       "why": "\"REM sleep has been linked to skills and to emotional memories\"."
+      },
+      {
+       "n": 30,
+       "text": "In the rat studies, 'replay' refers to",
+       "options": [
+        "A rats running the same maze again.",
+        "B a brain activity pattern repeated during sleep.",
+        "C dreams about the maze.",
+        "D rats learning faster on the second day."
+       ],
+       "answer": [
+        "B"
+       ],
+       "why": "\"the same pattern was repeated, at high speed, while the rat slept\"."
+      },
+      {
+       "n": 31,
+       "text": "What happened in the 2004 experiment?",
+       "options": [
+        "A Participants who slept were more likely to find a shortcut.",
+        "B Participants who stayed awake made fewer mistakes.",
+        "C All participants found the shortcut after sleeping.",
+        "D Sleep made participants more creative in all tasks."
+       ],
+       "answer": [
+        "A"
+       ],
+       "why": "\"more than twice as many participants discovered the shortcut\" after sleep."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 32–36. Do the following statements agree with the views of the writer in Reading Passage 3? Choose YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "type": "select",
+     "options": [
+      "YES",
+      "NO",
+      "NOT GIVEN"
+     ],
+     "questions": [
+      {
+       "n": 32,
+       "text": "Jenkins and Dallenbach's explanation was unreasonable.",
+       "answer": [
+        "NO"
+       ],
+       "why": "The writer says \"This explanation was reasonable\"."
+      },
+      {
+       "n": 33,
+       "text": "The 2004 experiment proves that sleep makes people more creative in general.",
+       "answer": [
+        "NO"
+       ],
+       "why": "\"the evidence is not yet strong enough to support such a broad claim\"."
+      },
+      {
+       "n": 34,
+       "text": "Staying awake all night before an exam is a poor strategy.",
+       "answer": [
+        "YES"
+       ],
+       "why": "The writer calls it \"counterproductive\"."
+      },
+      {
+       "n": 35,
+       "text": "Sound techniques for improving memory during sleep are likely to be useful at home soon.",
+       "answer": [
+        "NO"
+       ],
+       "why": "\"I am doubtful that they will be useful in everyday life in the near future\"."
+      },
+      {
+       "n": 36,
+       "text": "Adults need more sleep than teenagers to remember information.",
+       "answer": [
+        "NOT GIVEN"
+       ],
+       "why": "The writer only says it is unclear how much sleep different people need; ages are not compared."
+      }
+     ]
+    },
+    {
+     "instructions": "Questions 37–40. Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+     "type": "gap",
+     "heading": "How memories move during sleep",
+     "questions": [
+      {
+       "n": 37,
+       "text": "When a rat explores a maze, cells in the ________ fire in a pattern matching its route.",
+       "answer": [
+        "hippocampus"
+       ],
+       "why": "\"particular cells in a part of the brain called the hippocampus\"."
+      },
+      {
+       "n": 38,
+       "text": "This area keeps memories only ________.",
+       "answer": [
+        "temporarily"
+       ],
+       "why": "\"the hippocampus, which stores memories temporarily\"."
+      },
+      {
+       "n": 39,
+       "text": "During sleep, information is moved to the outer ________ of the brain for long-term storage.",
+       "answer": [
+        "layer"
+       ],
+       "why": "\"to the outer layer of the brain\"."
+      },
+      {
+       "n": 40,
+       "text": "Information that is not ________ during sleep is lost more easily.",
+       "answer": [
+        "consolidated"
+       ],
+       "why": "\"information that is not consolidated during sleep is more easily lost\"."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

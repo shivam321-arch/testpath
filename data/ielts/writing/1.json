@@ -1,0 +1,36 @@
+{
+  "id": "ielts-writing-1",
+  "exam": "ielts",
+  "section": "writing",
+  "number": 1,
+  "title": "IELTS Academic Writing · Practice Test 1",
+  "minutes": 60,
+  "tasks": [
+    {
+      "n": 1,
+      "title": "Writing Task 1",
+      "advice": "You should spend about 20 minutes on this task. Write at least 150 words.",
+      "prompt": "The chart below shows the percentage of households with internet access in four countries in 2000, 2010 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "minWords": 150,
+      "chart": {
+        "type": "bar",
+        "title": "Households with internet access (%)",
+        "categories": ["Canada", "Brazil", "India", "Germany"],
+        "series": [
+          { "name": "2000", "values": [43, 5, 1, 30] },
+          { "name": "2010", "values": [79, 27, 8, 82] },
+          { "name": "2020", "values": [94, 71, 55, 95] }
+        ],
+        "yMax": 100,
+        "unit": "%"
+      }
+    },
+    {
+      "n": 2,
+      "title": "Writing Task 2",
+      "advice": "You should spend about 40 minutes on this task. Write at least 250 words.",
+      "prompt": "Some people believe that university education should be free for all students. Others think that students should pay for their own studies.\n\nDiscuss both these views and give your own opinion.\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.",
+      "minWords": 250
+    }
+  ]
+}

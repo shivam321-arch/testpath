@@ -66,28 +66,30 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Unknown kind" }, 400);
   }
 
-  const model = env.GEMINI_MODEL || "gemini-flash-latest";
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-  const payload = {
-    contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.2, responseMimeType: "application/json", maxOutputTokens: 8192,
-      thinkingConfig: { thinkingBudget: Number(env.GEMINI_THINKING ?? 0) } },   // no long "thinking": answers come much faster
-  };
-
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY }, body: JSON.stringify(payload) });
-    if (r.status === 429 && attempt === 0) { await new Promise(s => setTimeout(s, 4000)); continue; }
-    if (r.status === 429) return json({ error: "Too many people are checking right now. Please try again in a minute." }, 429);
-    if (r.status === 400 && payload.generationConfig.thinkingConfig) { delete payload.generationConfig.thinkingConfig; attempt--; continue; }   // model without this setting
-    if (!r.ok) return json({ error: `The AI checker returned an error (${r.status}).`, detail: clip(await r.text(), 300) }, 502);
-    const out = await r.json();
-    const text = out?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
-    try {
-      return json(JSON.parse(text.replace(/^```json\s*|\s*```$/g, "")));
-    } catch {
-      if (attempt === 0) continue;
-      return json({ error: "The AI checker gave an unreadable answer. Please try again." }, 502);
+  // main model first; if it is slow or busy, fall back to the lighter, faster model.
+  // Cloudflare stops a request after ~100 s, so each try has its own time limit.
+  const models = [[env.GEMINI_MODEL || "gemini-flash-latest", 50000], [env.GEMINI_FALLBACK_MODEL || "gemini-flash-lite-latest", 40000]];
+  const base = { contents: [{ role: "user", parts: [{ text: prompt }] }],
+                 generationConfig: { temperature: 0.2, responseMimeType: "application/json", maxOutputTokens: 6000 } };
+  let lastError = "Please try again.", lastStatus = 502;
+  for (const [model, ms] of models) {
+    const payload = JSON.parse(JSON.stringify(base));
+    payload.generationConfig.thinkingConfig = { thinkingBudget: Number(env.GEMINI_THINKING ?? 0) };
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let r;
+      try {
+        r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+          method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+          body: JSON.stringify(payload), signal: AbortSignal.timeout(ms) });
+      } catch { lastError = "The AI checker took too long. Please try again."; lastStatus = 504; break; }   // timeout: next model
+      if (r.status === 400 && payload.generationConfig.thinkingConfig) { delete payload.generationConfig.thinkingConfig; continue; }
+      if (r.status === 429) { lastError = "Too many people are checking right now. Please try again in a minute."; lastStatus = 429; break; }
+      if (!r.ok) { lastError = `The AI checker returned an error (${r.status}).`; lastStatus = 502; break; }
+      const out = await r.json();
+      const text = out?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+      try { return json(JSON.parse(text.replace(/^```json\s*|\s*```$/g, ""))); }
+      catch { lastError = "The AI checker gave an unreadable answer. Please try again."; break; }
     }
   }
-  return json({ error: "Please try again." }, 502);
+  return json({ error: lastError }, lastStatus);
 }

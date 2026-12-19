@@ -20,6 +20,19 @@ For each answer give short feedback and corrections that quote the learner's wor
 const WRITING_SCHEMA = `{"tasks":[{"n":1,"band":6.5,"criteria":{"TA":{"band":6,"comment":"..."},"CC":{"band":7,"comment":"..."},"LR":{"band":6,"comment":"..."},"GRA":{"band":7,"comment":"..."}},"corrections":[{"original":"...","improved":"...","reason":"..."}],"nextBand":{"target":7,"actions":["..."]},"improvedVersion":"..."}]}`;
 const SPEAKING_SCHEMA = `{"criteria":{"FC":{"band":6,"comment":"..."},"LR":{"band":6,"comment":"..."},"GRA":{"band":6,"comment":"..."},"P":{"band":6,"comment":"..."}},"answers":[{"question":"...","feedback":"...","corrections":[{"original":"...","improved":"...","reason":"..."}],"betterAnswer":"..."}],"nextBand":{"target":6.5,"actions":["..."]}}`;
 
+const GOETHE_WRITING = `Du bist ein erfahrener, strenger Prüfer für das Goethe-Zertifikat (Niveau {LEVEL}). Bewerte Schreiben Teil 2 nach den offiziellen Kriterien.
+Für A1 gibt es maximal 10 Punkte: "Erfüllung der Aufgabe" (bis 6 Punkte: pro Leitpunkt 0, 1 oder 2 Punkte; Leitpunkt fehlt = 0) und "Kommunikative Gestaltung" (bis 4 Punkte: passende Anrede und Gruß, verständliche Sätze, passende Wörter für das Niveau).
+Für höhere Niveaus nutze dieselbe Gesamtpunktzahl 10, aber die Anforderungen des Niveaus.
+Antworte auf Deutsch, in einfachem Deutsch, das ein Lerner auf diesem Niveau versteht. "corrections": zitiere die genauen Wörter des Lerners in "original" und die Korrektur in "improved"; "reason" kurz (auf Englisch, damit Lerner es verstehen).
+"tips": 3–5 konkrete Tipps (auf Englisch), wie die Nachricht mehr Punkte bekommt. "improvedVersion": eine bessere Version der Nachricht auf dem Niveau {LEVEL}, mit allen Leitpunkten.`;
+const GOETHE_WRITING_SCHEMA = `{"score":7,"criteria":[{"name":"Erfüllung der Aufgabe","points":4,"max":6,"comment":"..."},{"name":"Kommunikative Gestaltung","points":3,"max":4,"comment":"..."}],"corrections":[{"original":"...","improved":"...","reason":"..."}],"tips":["..."],"improvedVersion":"..."}`;
+const GOETHE_SPEAKING = `Du bist ein erfahrener Prüfer für das Goethe-Zertifikat (Niveau {LEVEL}), Modul Sprechen. Du bekommst ein Transkript aus einer Spracherkennung: ignoriere fehlende Satzzeichen und Großschreibung.
+Bewerte jeden Teil mit Punkten: Teil 1 (sich vorstellen, buchstabieren, Nummer): max 3. Teil 2 (Fragen mit dem Wort stellen und auf Fragen antworten): max 6. Teil 3 (Bitten formulieren und reagieren): max 6.
+Gib Punkte nur für verständliche, zur Aufgabe passende deutsche Antworten. Leere Antworten = 0. Sei realistisch.
+"answers": pro Frage kurzes Feedback (auf Englisch), Korrekturen (original = genaue Wörter des Lerners, improved = korrektes Deutsch, reason auf Englisch) und "betterAnswer" auf dem Niveau {LEVEL}.
+"tips": 3–5 konkrete Tipps auf Englisch.`;
+const GOETHE_SPEAKING_SCHEMA = `{"parts":[{"n":1,"points":2,"max":3,"comment":"..."},{"n":2,"points":4,"max":6,"comment":"..."},{"n":3,"points":4,"max":6,"comment":"..."}],"answers":[{"question":"...","feedback":"...","corrections":[{"original":"...","improved":"...","reason":"..."}],"betterAnswer":"..."}],"tips":["..."]}`;
+
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const clip = (s, n) => String(s || "").slice(0, n);
 
@@ -40,6 +53,15 @@ export async function onRequestPost({ request, env }) {
     if (!tr.length) return json({ error: "No transcript" }, 400);
     prompt = `${SPEAKING_RUBRIC}\n\nReturn ONLY JSON in exactly this shape (one item in "answers" per question):\n${SPEAKING_SCHEMA}\n\nTRANSCRIPT:\n` +
       tr.map((t, i) => `[Part ${t.part}] Q${i + 1}: ${clip(t.question, 400)}\nA: ${clip(t.answer, 2500) || "(no answer)"}`).join("\n\n");
+  } else if (kind === "goethe-writing") {
+    const level = clip(data?.level || "A1", 3);
+    prompt = GOETHE_WRITING.replaceAll("{LEVEL}", level) + `\n\nAntworte NUR mit JSON in genau dieser Form:\n${GOETHE_WRITING_SCHEMA}\n\nAUFGABE:\n${clip(data?.prompt, 1500)}\nLEITPUNKTE: ${(data?.points || []).map(x => clip(x, 120)).join(" | ")}\nZiel: ca. ${data?.minWords || 30} Wörter (geschrieben: ${data?.words ?? "?"})\n\nNACHRICHT DES LERNERS:\n${clip(data?.answer, 3000) || "(leer)"}`;
+  } else if (kind === "goethe-speaking") {
+    const level = clip(data?.level || "A1", 3);
+    const tr = (data?.transcript || []).slice(0, 30);
+    if (!tr.length) return json({ error: "No transcript" }, 400);
+    prompt = GOETHE_SPEAKING.replaceAll("{LEVEL}", level) + `\n\nAntworte NUR mit JSON in genau dieser Form (ein Eintrag in "answers" pro Frage):\n${GOETHE_SPEAKING_SCHEMA}\n\nTRANSKRIPT:\n` +
+      tr.map((t, i) => `[Teil ${t.part}] ${i + 1}. Aufgabe: ${clip(t.question, 300)}\nLerner: ${clip(t.answer, 1500) || "(keine Antwort)"}`).join("\n\n");
   } else {
     return json({ error: "Unknown kind" }, 400);
   }

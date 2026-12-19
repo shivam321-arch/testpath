@@ -1,0 +1,214 @@
+{
+ "id": "goethe-a1-lesen-1",
+ "exam": "goethe-a1",
+ "section": "lesen",
+ "number": 1,
+ "lang": "de-DE",
+ "title": "Goethe A1 Lesen · Übungstest 1",
+ "minutes": 25,
+ "parts": [
+  {
+   "title": "Teil 1",
+   "intro": "Lesen Sie die zwei Texte und die Aufgaben 1–5. Richtig oder Falsch?",
+   "passageTitle": "Zwei Nachrichten",
+   "passage": [
+    "Text 1 – E-Mail",
+    "Liebe Jana, ich bin jetzt in Leipzig! Ich wohne bei einer Familie. Die Wohnung ist klein, aber sehr schön. Mein Deutschkurs beginnt am Montag um 9 Uhr. Am Wochenende möchte ich das Museum besuchen. Kommst du mit? Viele Grüße, Sara",
+    "Text 2 – Zettel",
+    "Hallo Peter, ich bin beim Sport und komme um 19 Uhr nach Hause. Bitte kauf Milch und Brot. Das Geld liegt auf dem Tisch in der Küche. Bis später, Mama"
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 1–5. Richtig oder Falsch?",
+     "type": "select",
+     "options": [
+      "Richtig",
+      "Falsch"
+     ],
+     "questions": [
+      {
+       "n": 1,
+       "text": "Sara wohnt allein in Leipzig.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "„Ich wohne bei einer Familie.“"
+      },
+      {
+       "n": 2,
+       "text": "Der Deutschkurs beginnt am Montag.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Mein Deutschkurs beginnt am Montag um 9 Uhr.“"
+      },
+      {
+       "n": 3,
+       "text": "Sara möchte am Wochenende ins Museum gehen.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Am Wochenende möchte ich das Museum besuchen.“"
+      },
+      {
+       "n": 4,
+       "text": "Peters Mutter kommt um 19 Uhr nach Hause.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„… komme um 19 Uhr nach Hause.“"
+      },
+      {
+       "n": 5,
+       "text": "Peter soll Käse kaufen.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Er soll Milch und Brot kaufen."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 2",
+   "intro": "Lesen Sie die Situationen 6–10 und die Anzeigen. Welche Anzeige passt: a oder b?",
+   "passageTitle": "Anzeigen",
+   "passage": [
+    "Lesen Sie zu jeder Aufgabe die zwei Anzeigen a und b rechts. Wählen Sie die passende Anzeige."
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 6–10. Kreuzen Sie an: a oder b.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 6,
+       "text": "Sie möchten am Sonntag schwimmen gehen.",
+       "options": [
+        "a Hallenbad Mitte – Montag bis Samstag 7–21 Uhr, sonntags geschlossen",
+        "b Freizeitbad Wellenland – täglich 9–22 Uhr"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Nur das Wellenland ist auch am Sonntag offen."
+      },
+      {
+       "n": 7,
+       "text": "Sie suchen eine Wohnung mit Balkon.",
+       "options": [
+        "a 2-Zimmer-Wohnung, 55 m², Balkon, 650 € warm",
+        "b 3-Zimmer-Wohnung, 80 m², Garten, 900 € warm"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "Nur Wohnung a hat einen Balkon."
+      },
+      {
+       "n": 8,
+       "text": "Sie möchten am Abend Deutsch lernen.",
+       "options": [
+        "a Volkshochschule: Deutschkurs A1, Montag und Mittwoch 18–20 Uhr",
+        "b Sprachschule Lingua: Intensivkurs A1, Montag bis Freitag 9–13 Uhr"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "Der Kurs an der Volkshochschule ist am Abend."
+      },
+      {
+       "n": 9,
+       "text": "Sie möchten billig nach Berlin fahren.",
+       "options": [
+        "a ICE nach Berlin, ab 49 €",
+        "b Fernbus nach Berlin, ab 19 €"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Der Fernbus ist billiger."
+      },
+      {
+       "n": 10,
+       "text": "Ihr Kind ist krank. Sie brauchen am Samstag einen Arzt.",
+       "options": [
+        "a Kinderarztpraxis Dr. Roth: Montag bis Freitag 8–12 Uhr",
+        "b Ärztlicher Notdienst: Samstag und Sonntag 8–20 Uhr, Telefon 116 117"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Die Praxis ist am Samstag geschlossen; der Notdienst ist am Wochenende da."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 3",
+   "intro": "Lesen Sie die Schilder und die Aufgaben 11–15. Richtig oder Falsch?",
+   "passageTitle": "Schilder",
+   "passage": [
+    "11 – An der Tür einer Arztpraxis: Praxis Dr. Meier. Wir haben vom 1. bis 15. August Urlaub. Vertretung: Dr. Lang, Bahnhofstraße 12.",
+    "12 – In einem Schuhgeschäft: Heute alle Schuhe 20 % billiger!",
+    "13 – In der Bibliothek: Bitte nicht essen und trinken.",
+    "14 – In der Sprachschule: Deutschkurs B: Raum 204, 2. Stock.",
+    "15 – An der Bushaltestelle: Die Linie 5 fährt wegen Bauarbeiten nicht bis zum Bahnhof. Bitte nehmen Sie die Linie 8."
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 11–15. Richtig oder Falsch?",
+     "type": "select",
+     "options": [
+      "Richtig",
+      "Falsch"
+     ],
+     "questions": [
+      {
+       "n": 11,
+       "text": "Am 10. August können Sie zu Dr. Lang gehen.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "Dr. Lang ist die Vertretung vom 1. bis 15. August."
+      },
+      {
+       "n": 12,
+       "text": "Heute sind die Schuhe teurer.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Sie sind 20 % billiger."
+      },
+      {
+       "n": 13,
+       "text": "In der Bibliothek dürfen Sie Kaffee trinken.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "„Bitte nicht essen und trinken.“"
+      },
+      {
+       "n": 14,
+       "text": "Der Deutschkurs B ist im zweiten Stock.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Raum 204, 2. Stock.“"
+      },
+      {
+       "n": 15,
+       "text": "Mit der Linie 8 kommen Sie zum Bahnhof.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Bitte nehmen Sie die Linie 8.“"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

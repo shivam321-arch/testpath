@@ -1,8 +1,12 @@
 /* TestPath: pages and navigation. */
-import { $, $$, esc, loadJSON, store, fmtBand, roundBand, uid, Voice, toast, evaluate } from "./core.js";
+import { $, $$, esc, loadJSON, store, fmtBand, roundBand, uid, Voice, toast, evaluate, isGoethe, praedikat } from "./core.js";
 import { runObjective, objectiveResultHTML } from "./objective.js";
-import { runWriting, writingResultHTML } from "./writing.js";
-import { runSpeaking, speakingResultHTML } from "./speaking.js";
+import { runWriting, writingResultHTML, goetheWritingResultHTML } from "./writing.js";
+import { runSpeaking, speakingResultHTML, goetheSpeakingResultHTML } from "./speaking.js";
+
+const KIND = { listening: "objective", reading: "objective", hoeren: "objective", lesen: "objective", writing: "writing", schreiben: "writing", speaking: "speaking", sprechen: "speaking" };
+const ORDER = exam => isGoethe(exam) ? ["hoeren", "lesen", "schreiben", "sprechen"] : ["listening", "reading", "writing", "speaking"];
+const LABEL = { listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking", hoeren: "Hören", lesen: "Lesen", schreiben: "Schreiben", sprechen: "Sprechen" };
 
 const view = $("#view");
 const ui = { exam: "ielts", section: "listening", level: "A1" };
@@ -32,6 +36,7 @@ async function home() {
   if (!exam.sections.some(s => s.key === ui.section)) ui.section = exam.sections[0].key;
   const sec = exam.sections.find(s => s.key === ui.section);
   const prefix = ui.exam === "ielts" ? "ielts" : `goethe-${ui.level.toLowerCase()}`;
+  const readyList = ui.exam === "ielts" ? sec.ready : ((exam.ready || {})[ui.level] || {})[ui.section] || [];
   view.innerHTML = `
     <section class="hero">
       <h1>Practise <span>IELTS</span> and <span>Goethe</span> like the real exam</h1>
@@ -43,16 +48,16 @@ async function home() {
     </div>
     ${ui.exam === "goethe" ? `<div class="levels">${exam.levels.map(l => `<button data-level="${l}" class="${ui.level === l ? "on" : ""}">${l}</button>`).join("")}</div>` : ""}
     <div class="subtabs">${exam.sections.map(s => `<button data-sec="${s.key}" class="${s.key === ui.section ? "on" : ""}">${esc(s.label)}</button>`).join("")}</div>
-    <div class="section-info">${INFO[ui.exam][ui.section] || ""}${ui.exam === "goethe" ? `<br><br>Goethe tests for level <b>${ui.level}</b> are being prepared and will appear here soon.` : ""}</div>
+    <div class="section-info">${INFO[ui.exam][ui.section] || ""}${ui.exam === "goethe" && !readyList.length ? `<br><br>Goethe tests for level <b>${ui.level}</b> are being prepared and will appear here soon.` : ui.exam === "goethe" ? `<br><br>Goethe-Zertifikat <b>${ui.level}</b>: each module gives up to 25 points; 60 of 100 points are needed to pass.` : ""}</div>
     <div class="grid">${Array.from({ length: sec.total }, (_, i) => i + 1).map(n => {
-      const ready = ui.exam === "ielts" && sec.ready.includes(n);
+      const ready = readyList.includes(n);
       const testId = ui.section === "full" ? `${prefix}-full-${n}` : `${prefix}-${ui.section}-${n}`;
       const best = ready && store.best(testId);
-      return `<a class="tcard ${ready ? "" : "soon"}" href="${ready ? `#/run/${ui.exam}/${ui.section}/${n}` : "#/"}">
+      return `<a class="tcard ${ready ? "" : "soon"}" href="${ready ? `#/run/${prefix}/${ui.section}/${n}` : "#/"}">
         <span class="num">${ready ? "Test " + n : "Coming soon"}</span>
         <h3>${esc(sec.label.split(" · ")[0])} ${n}</h3>
         <span class="meta">${ready ? "Real exam timing" : "Being prepared"}</span>
-        ${best ? `<span class="score">Best: band ${fmtBand(best.band)}</span>` : ""}</a>`;
+        ${best ? `<span class="score">Best: ${ui.exam === "ielts" ? "band " + fmtBand(best.band) : best.band + (ui.section === "full" ? " / 100" : " / 25") + " points"}</span>` : ""}</a>`;
     }).join("")}</div>
     <p class="notice">TestPath is an independent practice tool. It is not connected to or endorsed by IELTS (British Council, IDP, Cambridge) or the Goethe-Institut. Scores are estimates to guide your practice, not official results.</p>`;
   $$(".exam-tab").forEach(b => b.onclick = () => { ui.exam = b.dataset.exam; ui.section = cat[ui.exam].sections[0].key; saveUI(); home(); });
@@ -67,62 +72,74 @@ async function run(exam, section, n) {
   let test;
   try { test = await loadJSON(testPath(exam, section, n)); } catch { view.innerHTML = `<div class="empty">This test is not available yet.</div>`; return; }
   const onDone = r => { location.hash = `#/result/${r.id}`; };
-  if (section === "listening" || section === "reading") return runObjective(view, test, { onDone });
-  if (section === "writing") return runWriting(view, test, { onDone });
-  if (section === "speaking") return runSpeaking(view, test, { onDone });
+  const kind = KIND[section];
+  if (kind === "objective") return runObjective(view, test, { onDone });
+  if (kind === "writing") return runWriting(view, test, { onDone });
+  if (kind === "speaking") return runSpeaking(view, test, { onDone });
 }
 
-/* full IELTS: the four sections in the official order */
+/* full exam: the four sections in the official order */
 async function runFull(exam, n) {
-  const order = ["listening", "reading", "writing", "speaking"];
+  const order = ORDER(exam);
   const tests = await Promise.all(order.map(s => loadJSON(testPath(exam, s, n))));
   const parts = {};
   for (let i = 0; i < order.length; i++) {
     const s = order[i], t = tests[i];
     if (i > 0) {
-      view.innerHTML = `<div class="center"><div class="startbox"><h2>${esc(order[i - 1][0].toUpperCase() + order[i - 1].slice(1))} finished</h2>
-        <p>Next: <b>${esc(t.title)}</b>. In the real exam there is no break between Listening, Reading and Writing; Speaking may be on the same day or another day.</p>
+      view.innerHTML = `<div class="center"><div class="startbox"><h2>${esc(LABEL[order[i - 1]])} finished</h2>
+        <p>Next: <b>${esc(t.title)}</b>. ${isGoethe(exam) ? "In the real exam the written modules come first, and Sprechen is usually later the same day." : "In the real exam there is no break between Listening, Reading and Writing; Speaking may be on the same day or another day."}</p>
         <button class="btn primary lg" id="next">Continue</button></div></div>`;
       await new Promise(r => $("#next").onclick = r);
     }
-    const runner = s === "writing" ? runWriting : s === "speaking" ? runSpeaking : runObjective;
+    const runner = KIND[s] === "writing" ? runWriting : KIND[s] === "speaking" ? runSpeaking : runObjective;
     parts[s] = await new Promise(res => runner(view, t, { inFull: true, onDone: res }));
   }
   const bands = order.map(s => parts[s].band);
-  const band = bands.every(b => typeof b === "number" && !isNaN(b)) ? roundBand(bands.reduce((a, b) => a + b, 0) / 4) : null;
-  const r = store.add({ id: uid(), testId: `${exam}-full-${n}`, exam, section: "full", title: `Full IELTS test ${n}`, date: Date.now(), band, parts });
+  const ok = bands.every(b => typeof b === "number" && !isNaN(b));
+  const band = !ok ? null : isGoethe(exam) ? bands.reduce((a, b) => a + b, 0) : roundBand(bands.reduce((a, b) => a + b, 0) / 4);
+  const title = isGoethe(exam) ? `Goethe ${exam.split("-")[1].toUpperCase()} · Full exam ${n}` : `Full IELTS test ${n}`;
+  const r = store.add({ id: uid(), testId: `${exam}-full-${n}`, exam, section: "full", title, date: Date.now(), band, parts });
   location.hash = `#/result/${r.id}`;
 }
 
 async function result(id) {
   const r = store.get(id);
   if (!r) { view.innerHTML = `<div class="empty">Result not found on this device.</div>`; return; }
-  const sec = r.section;
-  const sub = sec === "listening" || sec === "reading" ? `${r.raw} / ${r.total} correct` : sec === "full" ? "Overall band (average of the four sections)" : r.band != null ? "Estimated band" : "Not scored";
-  document.title = `${r.title} – band ${fmtBand(r.band)} – TestPath`;
+  const sec = r.section, de = isGoethe(r.exam), kind = KIND[sec];
+  const max = de ? (sec === "full" ? 100 : 25) : 9;
+  const shown = r.band == null ? "–" : de ? String(r.band) : fmtBand(r.band);
+  let sub;
+  if (kind === "objective") sub = `${r.raw} / ${r.total} correct`;
+  else if (sec === "full") sub = de ? (r.band != null ? `${r.band} / 100 points · ${praedikat(r.band)}${r.band >= 60 ? " (bestanden)" : ""}` : "Not scored") : "Overall band (average of the four sections)";
+  else sub = r.band != null ? (de ? `${r.raw} / ${r.total} raw points` : "Estimated band") : "Not scored";
+  if (de && sec !== "full" && r.band != null) sub += ` · ${r.band >= 15 ? "passed (60% or more)" : "below 60%"}`;
+  document.title = `${r.title} – ${shown} – TestPath`;
+  const num = r.testId.split("-").pop();
+  const testOf = async s => { try { return await loadJSON(testPath(r.exam, s, num)); } catch { return null; } };
+  const bodyFor = async (s, p) => {
+    const k = KIND[s];
+    if (k === "objective") return objectiveResultHTML(p, await testOf(s));
+    if (k === "writing") return de ? goetheWritingResultHTML(p) : writingResultHTML(p);
+    return de ? goetheSpeakingResultHTML(p) : speakingResultHTML(p);
+  };
   let body = "";
-  const testOf = async s => { try { return await loadJSON(testPath(r.exam, s, r.testId.split("-").pop())); } catch { return null; } };
-  if (sec === "listening" || sec === "reading") body = objectiveResultHTML(r, await testOf(sec));
-  else if (sec === "writing") body = writingResultHTML(r);
-  else if (sec === "speaking") body = speakingResultHTML(r);
-  else if (sec === "full") {
-    const order = ["listening", "reading", "writing", "speaking"];
-    body = `<div class="crit">${order.map(s => `<div><h5>${s[0].toUpperCase() + s.slice(1)}</h5><b>${fmtBand(r.parts[s].band)}</b>${r.parts[s].raw != null ? `<p>${r.parts[s].raw}/${r.parts[s].total} correct</p>` : ""}</div>`).join("")}</div>`;
+  if (sec === "full") {
+    const order = ORDER(r.exam);
+    body = `<div class="crit">${order.map(s => `<div><h5>${LABEL[s]}</h5><b>${r.parts[s].band == null ? "–" : de ? r.parts[s].band + " / 25" : fmtBand(r.parts[s].band)}</b>${r.parts[s].raw != null && KIND[s] === "objective" ? `<p>${r.parts[s].raw}/${r.parts[s].total} correct</p>` : ""}</div>`).join("")}</div>`;
     for (const s of order) {
       const p = r.parts[s];
-      body += `<h2 style="margin:26px 0 12px">${s[0].toUpperCase() + s.slice(1)}: band ${fmtBand(p.band)}</h2>`;
-      body += s === "writing" ? writingResultHTML(p) : s === "speaking" ? speakingResultHTML(p) : objectiveResultHTML(p, await testOf(s));
+      body += `<h2 style="margin:26px 0 12px">${LABEL[s]}: ${p.band == null ? "–" : de ? p.band + " / 25 points" : "band " + fmtBand(p.band)}</h2>` + await bodyFor(s, p);
     }
-  }
-  const pct = r.band ? r.band / 9 * 100 : 0;
+  } else body = await bodyFor(sec, r);
+  const pct = r.band ? r.band / max * 100 : 0;
   view.innerHTML = `
     <div class="result-head">
-      <div class="bandbig" style="--p:${pct}"><div><span>Band</span><b>${fmtBand(r.band)}</b><span>${sec === "full" ? "overall" : sec}</span></div></div>
+      <div class="bandbig" style="--p:${pct}"><div><span>${de ? "Punkte" : "Band"}</span><b>${shown}</b><span>${de ? "of " + max : sec === "full" ? "overall" : sec}</span></div></div>
       <div><h2>${esc(r.title)}</h2><div class="sub">${esc(sub)} · ${new Date(r.date).toLocaleString()}</div></div>
       <div class="actions">
         <button class="btn primary" id="pdf">Download PDF</button>
-        ${(sec === "writing" || sec === "speaking") && !r.feedback ? `<button class="btn" id="again">Check again</button>` : ""}
-        <a class="btn" href="#/run/${r.exam}/${sec}/${r.testId.split("-").pop()}">Retake</a>
+        ${(kind === "writing" || kind === "speaking") && !r.feedback && !de ? `<button class="btn" id="again">Check again</button>` : ""}
+        <a class="btn" href="#/run/${r.exam}/${sec}/${num}">Retake</a>
         <a class="btn ghost" href="#/">All tests</a>
       </div>
     </div>${body}`;
@@ -147,8 +164,8 @@ async function result(id) {
 function history() {
   const list = store.all();
   view.innerHTML = `<h2>My results</h2><p class="why">Saved on this device only.</p>` + (list.length ? `
-    <table class="hist"><thead><tr><th>Test</th><th>Band</th><th>Date</th><th></th></tr></thead><tbody>
-    ${list.map(r => `<tr><td>${esc(r.title)}</td><td><b>${fmtBand(r.band)}</b></td><td>${new Date(r.date).toLocaleDateString()}</td><td><a href="#/result/${r.id}">Open</a></td></tr>`).join("")}
+    <table class="hist"><thead><tr><th>Test</th><th>Score</th><th>Date</th><th></th></tr></thead><tbody>
+    ${list.map(r => `<tr><td>${esc(r.title)}</td><td><b>${isGoethe(r.exam) ? (r.band ?? "–") + (r.section === "full" ? " / 100" : " / 25") : "Band " + fmtBand(r.band)}</b></td><td>${new Date(r.date).toLocaleDateString()}</td><td><a href="#/result/${r.id}">Open</a></td></tr>`).join("")}
     </tbody></table>` : `<div class="empty">No tests taken yet. <a href="#/">Start a test</a></div>`);
 }
 

@@ -1,5 +1,5 @@
 /* Listening and Reading: real-exam style runner with automatic marking. */
-import { $, $$, esc, Countdown, Voice, sentences, sleep, isCorrect, rawToBand, uid, store, toast } from "./core.js";
+import { $, $$, esc, Countdown, Voice, sentences, sleep, isCorrect, rawToBand, uid, store, toast, isGoethe, goethePoints } from "./core.js";
 
 function questionHTML(g, q) {
   const id = `q${q.n}`;
@@ -25,7 +25,7 @@ function groupsHTML(part) {
     <div class="group">
       <div class="ins">${esc(g.instructions)}</div>
       ${g.heading ? `<h4>${esc(g.heading)}</h4>` : ""}
-      ${g.type === "select" && !/^(TRUE|YES)$/.test(g.options[0]) ? `<div class="optlist">${g.options.map(esc).join("<br>")}</div>` : ""}
+      ${g.type === "select" && !/^(TRUE|YES|Richtig)$/.test(g.options[0]) ? `<div class="optlist">${g.options.map(esc).join("<br>")}</div>` : ""}
       ${g.questions.map(q => questionHTML(g, q)).join("")}
     </div>`).join("");
 }
@@ -46,12 +46,13 @@ export function mark(test, answers) {
     rows.push({ n: q.n, part: p.title, given: answers[q.n] || "", correct: q.answer[0], ok: isCorrect(q, answers[q.n]), why: q.why || "" });
   }
   const raw = rows.filter(r => r.ok).length;
-  return { raw, total: rows.length, band: rawToBand(test.section, raw), rows };
+  return { raw, total: rows.length, band: isGoethe(test.exam) ? goethePoints(raw, rows.length) : rawToBand(test.section, raw), rows };
 }
 
 /* runs a Listening or Reading test; resolves with a saved result (or calls onDone) */
 export async function runObjective(view, test, { onDone, inFull } = {}) {
-  const listening = test.section === "listening";
+  const listening = test.section === "listening" || test.section === "hoeren";
+  const de = isGoethe(test.exam), lang = test.lang || "en-GB";
   const totalQ = test.parts.reduce((s, p) => s + p.groups.reduce((t, g) => t + g.questions.length, 0), 0);
 
   view.innerHTML = `
@@ -59,11 +60,12 @@ export async function runObjective(view, test, { onDone, inFull } = {}) {
       <h2>${esc(test.title)}</h2>
       <ul>
         <li>${test.parts.length} ${listening ? "parts" : "passages"} · ${totalQ} questions · ${test.minutes} minutes${listening ? ` + ${test.reviewMinutes} minutes to check answers` : ""}</li>
-        ${listening ? `<li>The recording plays <b>only once</b>, like the real test. You cannot pause or replay it.</li>
+        ${listening && de ? `<li>Like the real exam, Teil 1 and Teil 3 are played <b>twice</b>, Teil 2 only <b>once</b>. You cannot pause or replay.</li>
+        <li>Before each Teil you get time to read the tasks.</li>` : listening ? `<li>The recording plays <b>only once</b>, like the real test. You cannot pause or replay it.</li>
         <li>Before each part you get time to read the questions. Write answers while you listen.</li>` :
         `<li>Read the passages and answer the questions. The test ends automatically when time runs out.</li>
         <li>Answers are marked exactly; check spelling and word limits.</li>`}
-        <li>Your band score is shown instantly, with the full answer key.</li>
+        <li>${de ? "Your points (out of 25) are shown instantly, with the full answer key." : "Your band score is shown instantly, with the full answer key."}</li>
       </ul>
       ${listening && !Voice.supported() ? `<div class="warn">Your browser cannot play the recording. Please open this test in Chrome or Edge.</div>` : ""}
       ${listening ? `<div class="warn">Use headphones and turn the volume up. The voices come from your device, so they can sound slightly different on each phone or computer.</div>` : ""}
@@ -110,40 +112,53 @@ export async function runObjective(view, test, { onDone, inFull } = {}) {
     return;
   }
 
-  // ---- listening: play each part once, with reading time before it ----
+  // ---- listening: play each part (some items twice for Goethe), with reading time before it ----
   $("#timer").textContent = "Audio";
   await Voice.load();
-  const narrator = Voice.choose("en-GB", "male", 1);
-  const lines = test.parts.reduce((s, p) => s + p.script.length, 0);
+  const narrator = Voice.choose(lang, "male", 1);
+  const T = de
+    ? { read: (a, b) => `Sie haben jetzt Zeit, die Aufgaben ${a} bis ${b} zu lesen.`, again: "Sie hören den Text noch einmal.", endPart: t => `Das ist das Ende von ${t}.`, end: m => `Das ist das Ende des Prüfungsteils Hören. Sie haben jetzt ${m} Minuten Zeit, Ihre Antworten zu kontrollieren.` }
+    : { read: (a, b) => `First, you have some time to look at questions ${a} to ${b}.`, again: "Now listen again.", endPart: t => `That is the end of ${t}.`, end: m => `That is the end of the listening test. You now have ${m} minutes to check your answers.` };
+  // split a part's script into items: a new item starts at each narrator ("N") line
+  const itemsOf = p => p.script.reduce((acc, line) => { if (line[0] === "N" || !acc.length) acc.push([]); acc[acc.length - 1].push(line); return acc; }, []);
+  const lines = test.parts.reduce((s, p) => s + p.script.length * (p.plays || 1), 0);
   let done = 0;
   for (let i = 0; i < test.parts.length && !finished; i++) {
     const p = test.parts[i];
     show(i);
     $$("#tabs button").forEach(b => b.classList.toggle("now", +b.dataset.i === i));
     const nums = p.groups.flatMap(g => g.questions.map(q => q.n));
-    $("#pstat").textContent = `${p.title}: read the questions`;
+    $("#pstat").textContent = `${p.title}: ${de ? "read the tasks" : "read the questions"}`;
     $("#psub").textContent = `You have ${p.previewSeconds} seconds to look at questions ${nums[0]}–${nums[nums.length - 1]}.`;
-    await Voice.say(`${p.title}. ${p.intro} First, you have some time to look at questions ${nums[0]} to ${nums[nums.length - 1]}.`, narrator);
+    await Voice.say(`${p.title}. ${p.intro} ${T.read(nums[0], nums[nums.length - 1])}`, narrator, 0.95, lang);
     for (let s = p.previewSeconds; s > 0 && !finished; s--) { $("#psub").textContent = `Reading time: ${s} s`; await sleep(1000); }
     if (finished) break;
     $("#pstat").textContent = `${p.title}: now listen carefully`;
-    $("#psub").textContent = "The recording plays once.";
-    const voices = {};
+    $("#psub").textContent = (p.plays || 1) > 1 ? "Each recording is played twice." : "The recording plays once.";
+    const voices = { N: narrator };
     let slot = 0;
-    for (const [who, kind] of Object.entries(p.voices || {})) voices[who] = Voice.choose("en-GB", kind, slot++);
-    for (const [who, text] of p.script) {
+    for (const [who, kind] of Object.entries(p.voices || {})) if (who !== "N") voices[who] = Voice.choose(lang, kind, slot++);
+    for (const item of itemsOf(p)) {
+      for (let k = 0; k < (p.plays || 1) && !finished; k++) {
+        if (k > 0) { await sleep(600); await Voice.say(T.again, narrator, 0.95, lang); }
+        for (const [who, text] of item) {
+          if (finished) break;
+          if (k > 0 && who === "N") { done++; continue; }      // don't repeat the item number
+          for (const sTxt of sentences(text)) { if (finished) break; await Voice.say(sTxt, voices[who] || narrator, 0.95, lang); }
+          done++; $("#pbar").style.width = (done / lines * 100) + "%";
+          await sleep(250);
+        }
+      }
       if (finished) break;
-      for (const sTxt of sentences(text)) { if (finished) break; await Voice.say(sTxt, voices[who]); }
-      done++; $("#pbar").style.width = (done / lines * 100) + "%";
-      await sleep(250);
+      await sleep(de ? 2500 : 0);    // a short pause to mark the answer
     }
-    if (!finished && i < test.parts.length - 1) await Voice.say("That is the end of " + p.title + ".", narrator);
+    if (!finished && i < test.parts.length - 1) await Voice.say(T.endPart(p.title), narrator, 0.95, lang);
   }
   if (finished) return;
   $$("#tabs button").forEach(b => b.classList.remove("now"));
   $("#pstat").textContent = "The recording has finished";
   $("#psub").textContent = `You now have ${test.reviewMinutes} minutes to check your answers.`;
-  await Voice.say(`That is the end of the listening test. You now have ${test.reviewMinutes} minutes to check your answers.`, narrator);
+  await Voice.say(T.end(test.reviewMinutes), narrator, 0.95, lang);
   timer = new Countdown($("#timer"), test.reviewMinutes * 60, () => { toast("Time is up. Your answers were submitted."); finish(); });
 }
 
@@ -156,15 +171,20 @@ export function objectiveResultHTML(r, test) {
   if (r.rows.some(x => !x.ok && x.given && /[a-z]/i.test(x.given) && x.given.split(" ").length > 3)) tips.push("Some answers were too long. Always follow the word limit in the instructions.");
   if (r.rows.some(x => !x.ok && !x.given)) tips.push(`You left ${r.rows.filter(x => !x.given).length} answers blank. Never leave a blank: a guess costs nothing.`);
   if (weakest) tips.push(`Your weakest part was ${weakest[0]} (${weakest[1][0]}/${weakest[1][1]}). Practise this question type first.`);
-  const nextRaw = nextBandRaw(r.section, r.band);
-  if (nextRaw) tips.push(`For band ${nextRaw[1]}, you need about ${nextRaw[0]} correct answers, which is ${Math.max(0, nextRaw[0] - r.raw)} more than now.`);
+  if (isGoethe(r.exam)) {
+    const need = Math.ceil(r.total * 0.6);
+    tips.push(r.raw >= need ? `You passed this module (60% needed). Aim for ${Math.ceil(r.total * 0.9)} correct answers for "sehr gut".` : `To pass, you need at least ${need} of ${r.total} correct (60%). That is ${need - r.raw} more than now.`);
+  } else {
+    const nextRaw = nextBandRaw(r.section, r.band);
+    if (nextRaw) tips.push(`For band ${nextRaw[1]}, you need about ${nextRaw[0]} correct answers, which is ${Math.max(0, nextRaw[0] - r.raw)} more than now.`);
+  }
   return `
     <div class="card next"><h3>How to improve</h3><ul>${tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
     <div class="card"><h3>Answer key</h3>
       <table class="key"><thead><tr><th>#</th><th>Your answer</th><th>Correct answer</th><th></th><th>Why</th></tr></thead><tbody>
       ${r.rows.map(x => `<tr><td>${x.n}</td><td>${esc(x.given || "—")}</td><td><b>${esc(x.correct)}</b></td><td class="${x.ok ? "ok" : "bad"}">${x.ok ? "✓" : "✗"}</td><td class="why">${esc(x.why)}</td></tr>`).join("")}
       </tbody></table></div>
-    ${test && test.section === "listening" ? `<div class="card transcript"><h3>Transcript</h3>${test.parts.map(p => `<h4>${esc(p.title)}</h4>${p.script.map(([w, t]) => `<p><b>${esc(w === "A" ? "Speaker 1" : "Speaker 2")}:</b> ${esc(t)}</p>`).join("")}`).join("")}</div>` : ""}
+    ${test && (test.section === "listening" || test.section === "hoeren") ? `<div class="card transcript"><h3>Transcript</h3>${test.parts.map(p => `<h4>${esc(p.title)}</h4>${p.script.map(([w, t]) => `<p><b>${esc(w === "N" ? "Ansage" : w === "A" ? "Speaker 1" : "Speaker 2")}:</b> ${esc(t)}</p>`).join("")}`).join("")}</div>` : ""}
     ${wrong.length === 0 ? `<div class="card"><b>Perfect score!</b> Try the next test.</div>` : ""}`;
 }
 

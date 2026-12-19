@@ -1,0 +1,100 @@
+{
+ "id": "goethe-a1-sprechen-1",
+ "exam": "goethe-a1",
+ "section": "sprechen",
+ "number": 1,
+ "lang": "de-DE",
+ "level": "A1",
+ "title": "Goethe A1 Sprechen · Übungstest 1",
+ "minutes": 15,
+ "parts": [
+  {
+   "n": 1,
+   "title": "Teil 1 · Sich vorstellen",
+   "note": "Stellen Sie sich vor. Danach buchstabieren Sie Ihren Namen und sagen eine Nummer. (3 Punkte)",
+   "items": [
+    {
+     "say": "Guten Tag. Bitte stellen Sie sich vor. Sagen Sie etwas zu diesen Punkten.",
+     "card": "Name? · Alter? · Land? · Wohnort? · Sprachen? · Beruf? · Hobby?",
+     "seconds": 75
+    },
+    {
+     "say": "Danke. Buchstabieren Sie bitte Ihren Familiennamen.",
+     "seconds": 20
+    },
+    {
+     "say": "Und wie ist Ihre Telefonnummer?",
+     "seconds": 20
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Teil 2 · Um Informationen bitten und Informationen geben",
+   "note": "Thema: Einkaufen. Fragen Sie mit dem Wort auf der Karte. Antworten Sie auf die Frage Ihres Partners. (6 Punkte)",
+   "items": [
+    {
+     "say": "Thema Einkaufen. Stellen Sie Ihrem Partner eine Frage mit diesem Wort.",
+     "card": "Thema: Einkaufen — Obst",
+     "seconds": 20
+    },
+    {
+     "say": "Jetzt fragt Ihr Partner Sie: Wo kaufst du am liebsten ein?",
+     "seconds": 25
+    },
+    {
+     "say": "Stellen Sie eine Frage mit diesem Wort.",
+     "card": "Thema: Einkaufen — Wochenende",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner fragt: Was kaufst du im Supermarkt?",
+     "seconds": 25
+    },
+    {
+     "say": "Stellen Sie eine Frage mit diesem Wort.",
+     "card": "Thema: Einkaufen — Geld",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner fragt: Kaufst du gern Kleidung?",
+     "seconds": 25
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Teil 3 · Bitten formulieren und darauf reagieren",
+   "note": "Sagen Sie eine Bitte zu dem Bild auf der Karte. Reagieren Sie auf die Bitte Ihres Partners. (6 Punkte)",
+   "items": [
+    {
+     "say": "Formulieren Sie eine Bitte an Ihren Partner.",
+     "card": "🪟 Fenster öffnen",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner bittet Sie: Kannst du mir bitte deinen Kuli geben?",
+     "seconds": 15
+    },
+    {
+     "say": "Formulieren Sie eine Bitte.",
+     "card": "☕ Kaffee",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner bittet Sie: Kannst du bitte die Tür zumachen?",
+     "seconds": 15
+    },
+    {
+     "say": "Formulieren Sie eine Bitte.",
+     "card": "📱 Telefonnummer",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner bittet Sie: Hilfst du mir bitte mit den Hausaufgaben?",
+     "seconds": 15
+    }
+   ]
+  }
+ ]
+}

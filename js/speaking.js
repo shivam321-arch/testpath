@@ -1,7 +1,9 @@
 /* IELTS Speaking: examiner voice asks questions, the candidate answers by voice, AI gives band + corrections. */
-import { $, esc, Voice, Listener, sleep, evaluate, roundBand, uid, store, toast } from "./core.js";
+import { $, esc, Voice, Listener, sleep, evaluate, roundBand, uid, store, toast, isGoethe, goethePoints } from "./core.js";
 
-export async function runSpeaking(view, test, { onDone, inFull } = {}) {
+export async function runSpeaking(view, test, opts = {}) {
+  if (isGoethe(test.exam)) return runGoetheSpeaking(view, test, opts);
+  const { onDone, inFull } = opts;
   const canListen = Listener.supported();
   view.innerHTML = `
     <div class="center"><div class="startbox">
@@ -132,4 +134,97 @@ export function speakingResultHTML(r) {
       ${(a.corrections || []).map(c => `<div class="fix"><del>${esc(c.original)}</del> → <ins>${esc(c.improved)}</ins><small>${esc(c.reason)}</small></div>`).join("")}
       ${a.betterAnswer ? `<details><summary>A stronger answer</summary><div class="model">${esc(a.betterAnswer)}</div></details>` : ""}`).join("<hr style='border:0;border-top:1px solid #eef1f5'>")}</div>` : ""}
     ${transcriptHTML}`;
+}
+
+/* ================= Goethe Sprechen: examiner and AI partner speak German, the candidate answers by voice ================= */
+async function runGoetheSpeaking(view, test, { onDone, inFull } = {}) {
+  const canListen = Listener.supported(), lang = test.lang || "de-DE";
+  view.innerHTML = `
+    <div class="center"><div class="startbox">
+      <h2>${esc(test.title)}</h2>
+      <ul><li>3 Teile · about ${test.minutes} minutes. In the real exam you speak in a group; here the app plays your partner.</li>
+      <li>Teil 1: introduce yourself, spell your name, say a number. Teil 2: ask and answer questions with word cards. Teil 3: make requests and respond.</li>
+      <li>Speak German. Each answer has a timer; press “Next” when you finish early.</li>
+      <li>You get points out of 25 with corrections and better sample answers.</li></ul>
+      ${canListen ? `<div class="warn">Allow the microphone when asked. Speech is turned into text by your browser, so speak clearly.</div>`
+                  : `<div class="warn">This browser cannot turn speech into text. Use Chrome or Edge, or <b>type</b> your answers.</div>`}
+      <button class="btn primary lg" id="go">Start</button></div></div>`;
+  await new Promise(r => $("#go").onclick = r);
+  await Voice.load();
+  const examiner = Voice.choose(lang, "female", 0);
+
+  view.innerHTML = `
+    <div class="runbar"><span class="t">${esc(test.title)}</span><span class="timer" id="timer">0:00</span>
+      <button class="btn" id="skip">Weiter ›</button><button class="btn" id="quit">Beenden</button></div>
+    <div class="exam-room">
+      <div class="examiner"><div class="who" id="who">Prüferin</div><div class="say" id="say"></div><div id="extra"></div></div>
+      <div class="mic" id="mic"><span class="dot"></span><span class="live" id="live">…</span>${canListen ? `<button class="btn" id="typeBtn" style="padding:6px 12px">⌨ Type instead</button>` : ""}</div>
+      <textarea class="typed" id="typed" placeholder="Antwort hier schreiben" ${canListen ? "hidden" : ""}></textarea>
+    </div>`;
+  let quit = false, skip = null, typing = !canListen;
+  const useTyping = () => { typing = true; $("#typed").hidden = false; $("#typeBtn")?.remove(); $("#typed").focus(); };
+  if ($("#typeBtn")) $("#typeBtn").onclick = useTyping;
+  window.addEventListener("tp-mic-failed", useTyping, { once: true });
+  $("#quit").onclick = () => { if (confirm("End now and get points for what you have said?")) { quit = true; skip && skip(); } };
+  $("#skip").onclick = () => skip && skip();
+
+  const record = seconds => new Promise(res => {
+    let left = seconds, L = null;
+    const typed = $("#typed"); typed.value = "";
+    if (!typing) { L = new Listener(lang, txt => $("#live").textContent = txt || "…"); L.start(); }
+    $("#mic").classList.add("rec"); $("#live").textContent = typing ? "Antwort unten schreiben" : "Sprechen Sie jetzt…";
+    const tick = () => $("#timer").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+    tick();
+    const h = setInterval(() => { left--; tick(); if (left <= 0) end(); }, 1000);
+    const end = () => {
+      clearInterval(h); skip = null; $("#mic").classList.remove("rec");
+      const spoken = L ? L.stop() : "";
+      setTimeout(() => res((typed.value.trim()) || spoken || (L ? L.text() : "")), L ? 600 : 0);
+    };
+    skip = end;
+  });
+
+  const transcript = [];
+  await Voice.say("Guten Tag. Willkommen zur Prüfung.", examiner, 0.95, lang);
+  for (const part of test.parts) {
+    if (quit) break;
+    $("#who").textContent = `Prüferin · ${part.title}`;
+    for (const it of part.items) {
+      if (quit) break;
+      $("#say").textContent = it.say;
+      $("#extra").innerHTML = it.card ? `<div class="cue"><b>${esc(it.card)}</b></div>` : "";
+      $("#live").textContent = "Hören Sie zu…"; $("#mic").classList.remove("rec");
+      await Voice.say(it.say, examiner, 0.92, lang);
+      if (quit) break;
+      const answer = await record(it.seconds);
+      transcript.push({ part: part.n, question: it.say + (it.card ? ` [Karte: ${it.card}]` : ""), answer });
+      await sleep(300);
+    }
+  }
+  Voice.stop();
+  if (!quit) await Voice.say("Vielen Dank. Die Prüfung ist zu Ende.", examiner, 0.95, lang);
+
+  view.innerHTML = `<div class="center"><div class="spinner"></div><b>Checking your speaking…</b><p class="why">This can take up to a minute. Please keep this page open.</p></div>`;
+  let fb = null, error = null;
+  if (!transcript.some(t => t.answer && t.answer.trim())) error = "No answers were recorded. Check that the microphone is allowed, or type your answers.";
+  else { try { fb = await evaluate("goethe-speaking", { level: test.level, transcript, parts: test.parts.map(p => ({ n: p.n, title: p.title, max: p.n === 1 ? 3 : 6 })) }); } catch (e) { error = e.message; } }
+  let raw = null, band = null;
+  if (fb && Array.isArray(fb.parts)) { raw = fb.parts.reduce((a, p) => a + Math.max(0, Math.min(Number(p.max) || 6, Number(p.points) || 0)), 0); band = goethePoints(raw, 15); }
+  const result = { id: uid(), testId: test.id, exam: test.exam, section: test.section, title: test.title, date: Date.now(), band, raw, total: 15, transcript, feedback: fb, error };
+  if (!inFull) store.add(result);
+  onDone(result);
+}
+
+export function goetheSpeakingResultHTML(r) {
+  const fb = r.feedback;
+  const tr = `<div class="card transcript"><h3>Was Sie gesagt haben</h3>${(r.transcript || []).map(t => `<p><b>${esc(t.question)}</b></p><p>${esc(t.answer || "— (keine Antwort)")}</p><hr style="border:0;border-top:1px solid #eef1f5">`).join("")}</div>`;
+  if (!fb) return `<div class="card"><h3>Your speaking could not be checked</h3><p>${esc(r.error || "")}</p></div>` + tr;
+  return `
+    <div class="crit">${(fb.parts || []).map(p => `<div><h5>Teil ${esc(p.n)}</h5><b>${esc(p.points)} / ${esc(p.max)}</b><p>${esc(p.comment)}</p></div>`).join("")}</div>
+    ${(fb.tips || []).length ? `<div class="card next"><h3>So bekommen Sie mehr Punkte</h3><ul>${fb.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+    ${(fb.answers || []).length ? `<div class="card"><h3>Antwort für Antwort</h3>${fb.answers.map(a => `
+      <p><b>${esc(a.question)}</b></p><p class="why">${esc(a.feedback)}</p>
+      ${(a.corrections || []).map(c => `<div class="fix"><del>${esc(c.original)}</del> → <ins>${esc(c.improved)}</ins><small>${esc(c.reason)}</small></div>`).join("")}
+      ${a.betterAnswer ? `<details><summary>Bessere Antwort</summary><div class="model">${esc(a.betterAnswer)}</div></details>` : ""}`).join("<hr style='border:0;border-top:1px solid #eef1f5'>")}</div>` : ""}
+    ${tr}`;
 }

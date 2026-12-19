@@ -7,7 +7,8 @@ by Google's Gemini API (free tier) through a small Cloudflare Pages Function.
 ## Structure
 - `index.html`, `css/`, `js/` – the app (no build step)
 - `data/catalog.json` – which tests exist / are ready
-- `data/ielts/<section>/<n>.json` – test content (listening, reading, writing, speaking)
+- `data/ielts/<section>/<n>.json` – IELTS tests (listening, reading, writing, speaking)
+- `data/goethe-a1/<module>/<n>.json` – Goethe tests (hoeren, lesen, schreiben, sprechen); same for a2, b1, b2
 - `functions/api/evaluate.js` – POST /api/evaluate, calls Gemini with the secret key
 
 ## Hosting (free)

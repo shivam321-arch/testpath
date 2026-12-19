@@ -41,6 +41,10 @@ export function roundBand(x) {
   const f = Math.floor(x), d = x - f;
   return d < 0.25 ? f : d < 0.75 ? f + 0.5 : f + 1;
 }
+export const isGoethe = exam => String(exam || "").startsWith("goethe");
+/* Goethe: each module is worth 25 points; 60 of 100 points are needed to pass */
+export const goethePoints = (raw, max) => Math.round(raw / max * 25 * 2) / 2;
+export const praedikat = p => p >= 90 ? "sehr gut" : p >= 80 ? "gut" : p >= 70 ? "befriedigend" : p >= 60 ? "ausreichend" : "nicht bestanden";
 export const fmtBand = b => (b == null || isNaN(b)) ? "–" : (Number.isInteger(b) ? b.toFixed(1) : String(b));
 
 /* ---------- answer checking ---------- */

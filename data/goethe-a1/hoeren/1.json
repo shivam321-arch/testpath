@@ -1,0 +1,421 @@
+{
+ "id": "goethe-a1-hoeren-1",
+ "exam": "goethe-a1",
+ "section": "hoeren",
+ "number": 1,
+ "lang": "de-DE",
+ "title": "Goethe A1 Hören · Übungstest 1",
+ "minutes": 20,
+ "reviewMinutes": 2,
+ "parts": [
+  {
+   "title": "Teil 1",
+   "intro": "Sie hören kurze Gespräche. Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
+   "previewSeconds": 20,
+   "plays": 2,
+   "voices": {
+    "N": "male",
+    "A": "female",
+    "B": "male"
+   },
+   "script": [
+    [
+     "N",
+     "Nummer 1. Wie viel kostet der Kaffee?"
+    ],
+    [
+     "A",
+     "Einen Kaffee, bitte. Was kostet der?"
+    ],
+    [
+     "B",
+     "Der kleine Kaffee kostet 2 Euro 50, der große 3 Euro 50."
+    ],
+    [
+     "A",
+     "Dann nehme ich einen großen, bitte."
+    ],
+    [
+     "N",
+     "Nummer 2. Wann ist der Zug in Hamburg?"
+    ],
+    [
+     "A",
+     "Entschuldigung, wann ist der Zug in Hamburg?"
+    ],
+    [
+     "B",
+     "Er fährt um 12 Uhr 40 ab und ist um 14 Uhr 50 in Hamburg."
+    ],
+    [
+     "A",
+     "Nicht um 14 Uhr 15?"
+    ],
+    [
+     "B",
+     "Nein, um 14 Uhr 15 fährt der Zug nach Bremen."
+    ],
+    [
+     "N",
+     "Nummer 3. Was kauft die Frau?"
+    ],
+    [
+     "A",
+     "Ich möchte ein Kilo Tomaten, bitte."
+    ],
+    [
+     "B",
+     "Tomaten haben wir heute leider nicht. Aber wir haben Äpfel und Kartoffeln."
+    ],
+    [
+     "A",
+     "Dann nehme ich zwei Kilo Kartoffeln."
+    ],
+    [
+     "N",
+     "Nummer 4. Wo ist das Bad?"
+    ],
+    [
+     "B",
+     "Entschuldigung, wo ist das Bad?"
+    ],
+    [
+     "A",
+     "Hier unten ist nur die Küche. Das Bad ist oben, im ersten Stock, rechts."
+    ],
+    [
+     "N",
+     "Nummer 5. Welche Telefonnummer hat Herr Braun?"
+    ],
+    [
+     "A",
+     "Herr Braun, wie ist Ihre Telefonnummer?"
+    ],
+    [
+     "B",
+     "Meine Nummer ist 34 65 71."
+    ],
+    [
+     "A",
+     "34 56 71?"
+    ],
+    [
+     "B",
+     "Nein, 34, 65, 71."
+    ],
+    [
+     "N",
+     "Nummer 6. Wohin fährt Maria am Wochenende?"
+    ],
+    [
+     "B",
+     "Maria, fährst du am Wochenende nach Berlin?"
+    ],
+    [
+     "A",
+     "Nein, in Berlin war ich letzten Monat. Diesmal fahre ich zu meiner Schwester nach Wien."
+    ]
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 1–6. Kreuzen Sie an: a, b oder c.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 1,
+       "text": "Wie viel kostet der Kaffee?",
+       "options": [
+        "a 2,50 €",
+        "b 3,20 €",
+        "c 3,50 €"
+       ],
+       "answer": [
+        "c"
+       ],
+       "why": "Die Frau nimmt den großen Kaffee: 3 Euro 50."
+      },
+      {
+       "n": 2,
+       "text": "Wann ist der Zug in Hamburg?",
+       "options": [
+        "a um 14:15 Uhr",
+        "b um 14:50 Uhr",
+        "c um 12:40 Uhr"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "„… ist um 14 Uhr 50 in Hamburg.“ 14:15 ist der Zug nach Bremen."
+      },
+      {
+       "n": 3,
+       "text": "Was kauft die Frau?",
+       "options": [
+        "a Äpfel",
+        "b Tomaten",
+        "c Kartoffeln"
+       ],
+       "answer": [
+        "c"
+       ],
+       "why": "Tomaten gibt es nicht. „Dann nehme ich zwei Kilo Kartoffeln.“"
+      },
+      {
+       "n": 4,
+       "text": "Wo ist das Bad?",
+       "options": [
+        "a neben der Küche",
+        "b im ersten Stock",
+        "c im Keller"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "„Das Bad ist oben, im ersten Stock.“"
+      },
+      {
+       "n": 5,
+       "text": "Welche Telefonnummer hat Herr Braun?",
+       "options": [
+        "a 34 56 71",
+        "b 34 65 71",
+        "c 43 56 17"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Er korrigiert: „Nein, 34, 65, 71.“"
+      },
+      {
+       "n": 6,
+       "text": "Wohin fährt Maria am Wochenende?",
+       "options": [
+        "a nach Berlin",
+        "b nach München",
+        "c nach Wien"
+       ],
+       "answer": [
+        "c"
+       ],
+       "why": "„Diesmal fahre ich … nach Wien.“"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 2",
+   "intro": "Sie hören Durchsagen. Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal.",
+   "previewSeconds": 20,
+   "plays": 1,
+   "voices": {
+    "N": "male",
+    "A": "female"
+   },
+   "script": [
+    [
+     "N",
+     "Nummer 7."
+    ],
+    [
+     "A",
+     "Achtung am Gleis 3. Der Intercity nach Köln, Abfahrt 10 Uhr 20, fährt heute von Gleis 5."
+    ],
+    [
+     "N",
+     "Nummer 8."
+    ],
+    [
+     "A",
+     "Liebe Kundinnen und Kunden, unser Kaufhaus schließt heute schon um 18 Uhr. Wir wünschen Ihnen einen schönen Abend."
+    ],
+    [
+     "N",
+     "Nummer 9."
+    ],
+    [
+     "A",
+     "Der kleine Paul, fünf Jahre alt, sucht seine Eltern. Die Eltern von Paul kommen bitte zur Information im Erdgeschoss."
+    ],
+    [
+     "N",
+     "Nummer 10."
+    ],
+    [
+     "A",
+     "Der Flug LH 245 nach Rom ist pünktlich. Bitte gehen Sie jetzt zum Ausgang B 12."
+    ]
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 7–10. Richtig oder Falsch?",
+     "type": "select",
+     "options": [
+      "Richtig",
+      "Falsch"
+     ],
+     "questions": [
+      {
+       "n": 7,
+       "text": "Der Zug nach Köln fährt heute von Gleis 5.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„… fährt heute von Gleis 5.“"
+      },
+      {
+       "n": 8,
+       "text": "Das Kaufhaus ist heute bis 20 Uhr geöffnet.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Es schließt heute schon um 18 Uhr."
+      },
+      {
+       "n": 9,
+       "text": "Die Eltern von Paul sollen zur Information kommen.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Die Eltern von Paul kommen bitte zur Information.“"
+      },
+      {
+       "n": 10,
+       "text": "Der Flug nach Rom hat Verspätung.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Der Flug ist pünktlich."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 3",
+   "intro": "Sie hören Nachrichten am Telefon. Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
+   "previewSeconds": 20,
+   "plays": 2,
+   "voices": {
+    "N": "male",
+    "A": "female",
+    "B": "male"
+   },
+   "script": [
+    [
+     "N",
+     "Nummer 11."
+    ],
+    [
+     "A",
+     "Guten Tag, Herr Weber, hier ist die Praxis Dr. Klein. Ihr Termin am Montag geht leider nicht. Können Sie am Dienstag kommen? Nicht um neun, sondern um elf Uhr. Vielen Dank."
+    ],
+    [
+     "N",
+     "Nummer 12."
+    ],
+    [
+     "B",
+     "Hallo Lisa, hier ist Tom. Wir feiern am Samstag. Getränke haben wir schon, und Anna bringt einen Kuchen. Kannst du einen Salat mitbringen? Tschüss!"
+    ],
+    [
+     "N",
+     "Nummer 13."
+    ],
+    [
+     "A",
+     "Hallo Jonas, hier ist Mia. Wir treffen uns heute nicht am Bahnhof. Komm bitte direkt vor das Kino, um sieben Uhr. Bis dann!"
+    ],
+    [
+     "N",
+     "Nummer 14."
+    ],
+    [
+     "A",
+     "Guten Morgen, hier ist Frau Schulz aus Wohnung 4. Die Heizung geht wieder, danke. Aber jetzt ist meine Waschmaschine kaputt. Bitte rufen Sie mich an."
+    ],
+    [
+     "N",
+     "Nummer 15."
+    ],
+    [
+     "B",
+     "Guten Tag, hier ist die Sprachschule Lingua. Sie haben nach dem Abendkurs gefragt. Er kostet 250 Euro, aber für Studenten nur 210 Euro. Sie sind Student, also bezahlen Sie 210 Euro."
+    ]
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 11–15. Kreuzen Sie an: a, b oder c.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 11,
+       "text": "Wann soll Herr Weber zum Arzt kommen?",
+       "options": [
+        "a am Montag um 9 Uhr",
+        "b am Dienstag um 9 Uhr",
+        "c am Dienstag um 11 Uhr"
+       ],
+       "answer": [
+        "c"
+       ],
+       "why": "„… am Dienstag … nicht um neun, sondern um elf Uhr.“"
+      },
+      {
+       "n": 12,
+       "text": "Was soll Lisa mitbringen?",
+       "options": [
+        "a Getränke",
+        "b einen Kuchen",
+        "c einen Salat"
+       ],
+       "answer": [
+        "c"
+       ],
+       "why": "Getränke sind schon da, Anna bringt den Kuchen."
+      },
+      {
+       "n": 13,
+       "text": "Wo treffen sich Jonas und Mia?",
+       "options": [
+        "a am Bahnhof",
+        "b vor dem Kino",
+        "c im Café"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "„Komm bitte direkt vor das Kino.“"
+      },
+      {
+       "n": 14,
+       "text": "Was ist kaputt?",
+       "options": [
+        "a die Heizung",
+        "b die Waschmaschine",
+        "c das Fenster"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Die Heizung geht wieder; die Waschmaschine ist kaputt."
+      },
+      {
+       "n": 15,
+       "text": "Wie viel bezahlt der Anrufer für den Kurs?",
+       "options": [
+        "a 120 €",
+        "b 210 €",
+        "c 250 €"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Für Studenten kostet der Kurs 210 Euro."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

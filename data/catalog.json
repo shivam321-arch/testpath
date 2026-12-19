@@ -1,23 +1,107 @@
 {
-  "ielts": {
-    "label": "IELTS",
-    "sections": [
-      { "key": "listening", "label": "Listening", "total": 10, "ready": [1] },
-      { "key": "reading", "label": "Reading", "total": 10, "ready": [1] },
-      { "key": "writing", "label": "Writing", "total": 10, "ready": [1] },
-      { "key": "speaking", "label": "Speaking", "total": 10, "ready": [1] },
-      { "key": "full", "label": "Full IELTS test", "total": 10, "ready": [1] }
+ "ielts": {
+  "label": "IELTS",
+  "sections": [
+   {
+    "key": "listening",
+    "label": "Listening",
+    "total": 10,
+    "ready": [
+     1
     ]
-  },
-  "goethe": {
-    "label": "Goethe",
-    "levels": ["A1", "A2", "B1", "B2"],
-    "sections": [
-      { "key": "hoeren", "label": "Hören · Listening", "total": 10, "ready": [] },
-      { "key": "lesen", "label": "Lesen · Reading", "total": 10, "ready": [] },
-      { "key": "schreiben", "label": "Schreiben · Writing", "total": 10, "ready": [] },
-      { "key": "sprechen", "label": "Sprechen · Speaking", "total": 10, "ready": [] },
-      { "key": "full", "label": "Full exam", "total": 10, "ready": [] }
+   },
+   {
+    "key": "reading",
+    "label": "Reading",
+    "total": 10,
+    "ready": [
+     1
     ]
+   },
+   {
+    "key": "writing",
+    "label": "Writing",
+    "total": 10,
+    "ready": [
+     1
+    ]
+   },
+   {
+    "key": "speaking",
+    "label": "Speaking",
+    "total": 10,
+    "ready": [
+     1
+    ]
+   },
+   {
+    "key": "full",
+    "label": "Full IELTS test",
+    "total": 10,
+    "ready": [
+     1
+    ]
+   }
+  ]
+ },
+ "goethe": {
+  "label": "Goethe",
+  "levels": [
+   "A1",
+   "A2",
+   "B1",
+   "B2"
+  ],
+  "sections": [
+   {
+    "key": "hoeren",
+    "label": "Hören · Listening",
+    "total": 10,
+    "ready": []
+   },
+   {
+    "key": "lesen",
+    "label": "Lesen · Reading",
+    "total": 10,
+    "ready": []
+   },
+   {
+    "key": "schreiben",
+    "label": "Schreiben · Writing",
+    "total": 10,
+    "ready": []
+   },
+   {
+    "key": "sprechen",
+    "label": "Sprechen · Speaking",
+    "total": 10,
+    "ready": []
+   },
+   {
+    "key": "full",
+    "label": "Full exam",
+    "total": 10,
+    "ready": []
+   }
+  ],
+  "ready": {
+   "A1": {
+    "hoeren": [
+     1
+    ],
+    "lesen": [
+     1
+    ],
+    "schreiben": [
+     1
+    ],
+    "sprechen": [
+     1
+    ],
+    "full": [
+     1
+    ]
+   }
   }
+ }
 }

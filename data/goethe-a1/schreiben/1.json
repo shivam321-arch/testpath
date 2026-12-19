@@ -1,0 +1,86 @@
+{
+ "id": "goethe-a1-schreiben-1",
+ "exam": "goethe-a1",
+ "section": "schreiben",
+ "number": 1,
+ "lang": "de-DE",
+ "level": "A1",
+ "title": "Goethe A1 Schreiben · Übungstest 1",
+ "minutes": 20,
+ "tasks": [
+  {
+   "n": 1,
+   "type": "form",
+   "title": "Teil 1 · Formular",
+   "advice": "Ihr Freund braucht Hilfe. Füllen Sie das Formular aus. (5 Punkte)",
+   "prompt": "Ihr Freund Carlos Martínez aus Spanien möchte im Fitnessstudio „FitPlus“ anfangen. Er ist 27 Jahre alt und wohnt in der Gartenstraße 8 in 50667 Köln. Er möchte zweimal pro Woche am Abend trainieren und mit Kreditkarte bezahlen. Carlos spricht noch nicht so gut Deutsch. Sie helfen ihm.",
+   "heading": "Anmeldung – Fitnessstudio FitPlus",
+   "fields": [
+    {
+     "n": 0,
+     "label": "Name",
+     "example": "Carlos Martínez"
+    },
+    {
+     "n": 1,
+     "label": "Alter",
+     "answer": [
+      "27",
+      "27 Jahre",
+      "27 jahre alt"
+     ]
+    },
+    {
+     "n": 2,
+     "label": "PLZ, Wohnort",
+     "answer": [
+      "50667 Köln",
+      "50667 koeln",
+      "50667, Köln",
+      "Köln 50667"
+     ]
+    },
+    {
+     "n": 3,
+     "label": "Straße, Hausnummer",
+     "answer": [
+      "Gartenstraße 8",
+      "Gartenstrasse 8",
+      "Gartenstr. 8",
+      "Gartenstr 8"
+     ]
+    },
+    {
+     "n": 4,
+     "label": "Training wann? (Morgen / Mittag / Abend)",
+     "answer": [
+      "Abend",
+      "am Abend",
+      "abends"
+     ]
+    },
+    {
+     "n": 5,
+     "label": "Bezahlung (bar / Kreditkarte)",
+     "answer": [
+      "Kreditkarte",
+      "mit Kreditkarte"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "type": "message",
+   "title": "Teil 2 · Nachricht",
+   "advice": "Schreiben Sie circa 30 Wörter. (10 Punkte)",
+   "prompt": "Sie haben am Freitag Geburtstag und machen eine Party. Schreiben Sie eine Nachricht an Ihre Freundin Julia.\n\n• Warum schreiben Sie?\n• Wann und wo ist die Party?\n• Was soll Julia mitbringen?\n\nSchreiben Sie zu jedem Punkt ein bis zwei Sätze. Vergessen Sie nicht Anrede und Gruß.",
+   "minWords": 30,
+   "points": [
+    "Grund (Geburtstag, Party)",
+    "Zeit und Ort",
+    "Was mitbringen"
+   ]
+  }
+ ]
+}

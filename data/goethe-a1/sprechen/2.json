@@ -1,0 +1,100 @@
+{
+ "id": "goethe-a1-sprechen-2",
+ "exam": "goethe-a1",
+ "section": "sprechen",
+ "number": 2,
+ "lang": "de-DE",
+ "level": "A1",
+ "title": "Goethe A1 Sprechen · Übungstest 2",
+ "minutes": 15,
+ "parts": [
+  {
+   "n": 1,
+   "title": "Teil 1 · Sich vorstellen",
+   "note": "Stellen Sie sich vor. (3 Punkte)",
+   "items": [
+    {
+     "say": "Guten Tag. Bitte stellen Sie sich vor. Sagen Sie etwas zu diesen Punkten.",
+     "card": "Name? · Alter? · Land? · Wohnort? · Sprachen? · Beruf? · Hobby?",
+     "seconds": 75
+    },
+    {
+     "say": "Danke. Buchstabieren Sie bitte Ihren Vornamen.",
+     "seconds": 20
+    },
+    {
+     "say": "Und wie ist Ihre Hausnummer und Ihre Postleitzahl?",
+     "seconds": 20
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Teil 2 · Um Informationen bitten und Informationen geben",
+   "note": "Thema: Wohnen. (6 Punkte)",
+   "items": [
+    {
+     "say": "Thema Wohnen. Stellen Sie Ihrem Partner eine Frage mit diesem Wort.",
+     "card": "Thema: Wohnen — Küche",
+     "seconds": 20
+    },
+    {
+     "say": "Jetzt fragt Ihr Partner Sie: Wo wohnst du?",
+     "seconds": 25
+    },
+    {
+     "say": "Thema Wohnen. Stellen Sie Ihrem Partner eine Frage mit diesem Wort.",
+     "card": "Thema: Wohnen — Miete",
+     "seconds": 20
+    },
+    {
+     "say": "Jetzt fragt Ihr Partner Sie: Wie groß ist deine Wohnung?",
+     "seconds": 25
+    },
+    {
+     "say": "Thema Wohnen. Stellen Sie Ihrem Partner eine Frage mit diesem Wort.",
+     "card": "Thema: Wohnen — Nachbarn",
+     "seconds": 20
+    },
+    {
+     "say": "Jetzt fragt Ihr Partner Sie: Hast du einen Balkon?",
+     "seconds": 25
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Teil 3 · Bitten formulieren und darauf reagieren",
+   "note": "(6 Punkte)",
+   "items": [
+    {
+     "say": "Formulieren Sie eine Bitte an Ihren Partner.",
+     "card": "💡 Licht anmachen",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner bittet Sie: Kannst du mir bitte helfen?",
+     "seconds": 15
+    },
+    {
+     "say": "Formulieren Sie eine Bitte an Ihren Partner.",
+     "card": "💧 Wasser",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner bittet Sie: Gibst du mir bitte das Buch?",
+     "seconds": 15
+    },
+    {
+     "say": "Formulieren Sie eine Bitte an Ihren Partner.",
+     "card": "👜 Tasche tragen",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner bittet Sie: Kannst du bitte langsam sprechen?",
+     "seconds": 15
+    }
+   ]
+  }
+ ]
+}

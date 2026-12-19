@@ -1,0 +1,405 @@
+{
+ "id": "goethe-a1-hoeren-3",
+ "exam": "goethe-a1",
+ "section": "hoeren",
+ "number": 3,
+ "lang": "de-DE",
+ "title": "Goethe A1 Hören · Übungstest 3",
+ "minutes": 20,
+ "reviewMinutes": 2,
+ "parts": [
+  {
+   "title": "Teil 1",
+   "intro": "Sie hören kurze Gespräche. Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
+   "previewSeconds": 20,
+   "plays": 2,
+   "voices": {
+    "N": "male",
+    "A": "female",
+    "B": "male"
+   },
+   "script": [
+    [
+     "N",
+     "Nummer 1. Wie viel kostet das Brot?"
+    ],
+    [
+     "A",
+     "Was kostet das Brot?"
+    ],
+    [
+     "B",
+     "2 Euro 10."
+    ],
+    [
+     "A",
+     "2 Euro 20?"
+    ],
+    [
+     "B",
+     "Nein, 2 Euro 10."
+    ],
+    [
+     "N",
+     "Nummer 2. Wo ist die Apotheke?"
+    ],
+    [
+     "B",
+     "Entschuldigung, ist die Apotheke neben der Bank?"
+    ],
+    [
+     "A",
+     "Nein, die Apotheke ist gegenüber vom Bahnhof."
+    ],
+    [
+     "N",
+     "Nummer 3. Was macht Jan am Sonntag?"
+    ],
+    [
+     "A",
+     "Jan, was machst du am Wochenende?"
+    ],
+    [
+     "B",
+     "Am Samstag spiele ich Tennis, und am Sonntag besuche ich meine Eltern."
+    ],
+    [
+     "N",
+     "Nummer 4. Wie alt ist die Tochter jetzt?"
+    ],
+    [
+     "B",
+     "Wie alt ist deine Tochter?"
+    ],
+    [
+     "A",
+     "Sie wird nächste Woche acht. Jetzt ist sie noch sieben."
+    ],
+    [
+     "N",
+     "Nummer 5. Welches Zimmer hat Frau Koch?"
+    ],
+    [
+     "A",
+     "Guten Abend, mein Name ist Koch. Ich habe ein Zimmer reserviert."
+    ],
+    [
+     "B",
+     "Ja, Frau Koch. Sie haben Zimmer 211, im zweiten Stock."
+    ],
+    [
+     "N",
+     "Nummer 6. Was trinkt die Frau?"
+    ],
+    [
+     "B",
+     "Möchten Sie einen Kaffee?"
+    ],
+    [
+     "A",
+     "Nein danke, ich trinke keinen Kaffee. Einen Tee, bitte."
+    ]
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 1–6. Kreuzen Sie an: a, b oder c.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 1,
+       "text": "Wie viel kostet das Brot?",
+       "options": [
+        "a 1,20 €",
+        "b 2,10 €",
+        "c 2,20 €"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "„Nein, 2 Euro 10.“"
+      },
+      {
+       "n": 2,
+       "text": "Wo ist die Apotheke?",
+       "options": [
+        "a neben der Bank",
+        "b gegenüber vom Bahnhof",
+        "c neben dem Supermarkt"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Nicht neben der Bank, sondern gegenüber vom Bahnhof."
+      },
+      {
+       "n": 3,
+       "text": "Was macht Jan am Sonntag?",
+       "options": [
+        "a Er spielt Tennis.",
+        "b Er besucht seine Eltern.",
+        "c Er geht ins Kino."
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Tennis ist am Samstag."
+      },
+      {
+       "n": 4,
+       "text": "Wie alt ist die Tochter jetzt?",
+       "options": [
+        "a sechs",
+        "b sieben",
+        "c acht"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Sie wird nächste Woche acht; jetzt ist sie sieben."
+      },
+      {
+       "n": 5,
+       "text": "Welches Zimmer hat Frau Koch?",
+       "options": [
+        "a 112",
+        "b 121",
+        "c 211"
+       ],
+       "answer": [
+        "c"
+       ],
+       "why": "„Zimmer 211, im zweiten Stock.“"
+      },
+      {
+       "n": 6,
+       "text": "Was trinkt die Frau?",
+       "options": [
+        "a Tee",
+        "b Kaffee",
+        "c Wasser"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "Sie trinkt keinen Kaffee und nimmt Tee."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 2",
+   "intro": "Sie hören Durchsagen. Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal.",
+   "previewSeconds": 20,
+   "plays": 1,
+   "voices": {
+    "N": "male",
+    "A": "female"
+   },
+   "script": [
+    [
+     "N",
+     "Nummer 7."
+    ],
+    [
+     "A",
+     "Achtung am Gleis 7: Der Regionalexpress nach Leipzig hat heute zehn Minuten Verspätung."
+    ],
+    [
+     "N",
+     "Nummer 8."
+    ],
+    [
+     "A",
+     "Liebe Kunden, im dritten Stock ist heute alle Kinderkleidung 30 Prozent billiger."
+    ],
+    [
+     "N",
+     "Nummer 9."
+    ],
+    [
+     "A",
+     "Information für alle Kursteilnehmer: Der Yoga-Kurs um 18 Uhr ist heute in Raum 2, nicht in Raum 5."
+    ],
+    [
+     "N",
+     "Nummer 10."
+    ],
+    [
+     "A",
+     "Und jetzt das Wetter: Morgen wird es sonnig und warm, bis 25 Grad."
+    ]
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 7–10. Richtig oder Falsch?",
+     "type": "select",
+     "options": [
+      "Richtig",
+      "Falsch"
+     ],
+     "questions": [
+      {
+       "n": 7,
+       "text": "Der Zug nach Leipzig ist pünktlich.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Er hat zehn Minuten Verspätung."
+      },
+      {
+       "n": 8,
+       "text": "Kinderkleidung ist heute billiger.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "30 Prozent billiger."
+      },
+      {
+       "n": 9,
+       "text": "Der Yoga-Kurs ist heute in Raum 5.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Heute in Raum 2."
+      },
+      {
+       "n": 10,
+       "text": "Morgen ist schönes Wetter.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "Sonnig und warm."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 3",
+   "intro": "Sie hören Nachrichten am Telefon. Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
+   "previewSeconds": 20,
+   "plays": 2,
+   "voices": {
+    "N": "male",
+    "A": "female",
+    "B": "male"
+   },
+   "script": [
+    [
+     "N",
+     "Nummer 11."
+    ],
+    [
+     "A",
+     "Hallo Paula, hier ist Papa. Milch haben wir noch. Kannst du bitte zehn Eier kaufen? Danke!"
+    ],
+    [
+     "N",
+     "Nummer 12."
+    ],
+    [
+     "B",
+     "Guten Tag, hier ist die Firma Elektro Schmidt. Unser Techniker kommt nicht heute, sondern morgen um 10 Uhr."
+    ],
+    [
+     "N",
+     "Nummer 13."
+    ],
+    [
+     "A",
+     "Liebe Eltern, hier ist Frau Berger von der Schule. Die Klasse fährt im Juni nicht nach Hamburg, sondern an die Ostsee."
+    ],
+    [
+     "N",
+     "Nummer 14."
+    ],
+    [
+     "A",
+     "Guten Abend, Herr Novak, hier ist das Restaurant Bella. Sie haben Ihr Handy auf dem Tisch vergessen. Ihre Jacke haben Sie mitgenommen."
+    ],
+    [
+     "N",
+     "Nummer 15."
+    ],
+    [
+     "A",
+     "Hallo, hier ist Anna. Ich habe eine neue Telefonnummer: 0176, 55, 32. Noch einmal: 0176, 55, 32."
+    ]
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 11–15. Kreuzen Sie an: a, b oder c.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 11,
+       "text": "Was soll Paula kaufen?",
+       "options": [
+        "a Eier",
+        "b Milch",
+        "c Butter"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "Milch ist noch da; sie soll Eier kaufen."
+      },
+      {
+       "n": 12,
+       "text": "Wann kommt der Techniker?",
+       "options": [
+        "a heute Nachmittag",
+        "b morgen Vormittag",
+        "c morgen Nachmittag"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Nicht heute, sondern morgen um 10 Uhr."
+      },
+      {
+       "n": 13,
+       "text": "Wohin fährt die Klasse im Juni?",
+       "options": [
+        "a nach Hamburg",
+        "b an die Ostsee",
+        "c in die Berge"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Nicht nach Hamburg, sondern an die Ostsee."
+      },
+      {
+       "n": 14,
+       "text": "Was hat Herr Novak vergessen?",
+       "options": [
+        "a seinen Schlüssel",
+        "b sein Handy",
+        "c seine Jacke"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "„Sie haben Ihr Handy … vergessen.“"
+      },
+      {
+       "n": 15,
+       "text": "Wie ist Annas neue Telefonnummer?",
+       "options": [
+        "a 0176 55 32",
+        "b 0176 53 25",
+        "c 0167 55 32"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "„0176 – 55 – 32.“"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

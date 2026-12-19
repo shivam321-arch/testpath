@@ -1,0 +1,81 @@
+{
+ "id": "goethe-a1-schreiben-2",
+ "exam": "goethe-a1",
+ "section": "schreiben",
+ "number": 2,
+ "lang": "de-DE",
+ "level": "A1",
+ "title": "Goethe A1 Schreiben · Übungstest 2",
+ "minutes": 20,
+ "tasks": [
+  {
+   "n": 1,
+   "type": "form",
+   "title": "Teil 1 · Formular",
+   "advice": "Ihr Freund / Ihre Freundin braucht Hilfe. Füllen Sie das Formular aus. (5 Punkte)",
+   "prompt": "Ihre Freundin Aylin Demir aus der Türkei möchte einen Deutschkurs an der Volkshochschule machen. Sie ist 24 Jahre alt und wohnt im Lindenweg 15 in 80331 München. Ihre Muttersprache ist Türkisch. Sie arbeitet am Nachmittag und möchte deshalb am Vormittag lernen.",
+   "heading": "Anmeldung – Deutschkurs A1, Volkshochschule München",
+   "fields": [
+    {
+     "n": 0,
+     "label": "Name",
+     "example": "Aylin Demir"
+    },
+    {
+     "n": 1,
+     "label": "Alter",
+     "answer": [
+      "24",
+      "24 Jahre"
+     ]
+    },
+    {
+     "n": 2,
+     "label": "Straße, Hausnummer",
+     "answer": [
+      "Lindenweg 15"
+     ]
+    },
+    {
+     "n": 3,
+     "label": "PLZ, Wohnort",
+     "answer": [
+      "80331 München",
+      "80331 muenchen",
+      "80331, München"
+     ]
+    },
+    {
+     "n": 4,
+     "label": "Muttersprache",
+     "answer": [
+      "Türkisch",
+      "tuerkisch"
+     ]
+    },
+    {
+     "n": 5,
+     "label": "Kurszeit (Vormittag / Abend)",
+     "answer": [
+      "Vormittag",
+      "am Vormittag",
+      "vormittags"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "type": "message",
+   "title": "Teil 2 · Nachricht",
+   "advice": "Schreiben Sie circa 30 Wörter. (10 Punkte)",
+   "minWords": 30,
+   "prompt": "Sie sind krank und können morgen nicht zum Deutschkurs kommen. Schreiben Sie eine E-Mail an Ihre Lehrerin, Frau Klein.\n\n• Warum schreiben Sie?\n• Was ist Ihr Problem?\n• Fragen Sie nach den Hausaufgaben.\n\nSchreiben Sie zu jedem Punkt ein bis zwei Sätze. Vergessen Sie nicht Anrede und Gruß.",
+   "points": [
+    "Grund: nicht zum Kurs kommen",
+    "Problem: krank",
+    "Frage nach Hausaufgaben"
+   ]
+  }
+ ]
+}

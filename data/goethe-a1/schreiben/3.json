@@ -1,0 +1,84 @@
+{
+ "id": "goethe-a1-schreiben-3",
+ "exam": "goethe-a1",
+ "section": "schreiben",
+ "number": 3,
+ "lang": "de-DE",
+ "level": "A1",
+ "title": "Goethe A1 Schreiben · Übungstest 3",
+ "minutes": 20,
+ "tasks": [
+  {
+   "n": 1,
+   "type": "form",
+   "title": "Teil 1 · Formular",
+   "advice": "Ihr Freund / Ihre Freundin braucht Hilfe. Füllen Sie das Formular aus. (5 Punkte)",
+   "prompt": "Ihr Freund Kenji Tanaka aus Japan möchte mit seiner Frau ein Hotelzimmer in Hamburg buchen. Sie kommen am 12. Mai an und bleiben drei Nächte. Sie möchten ein Doppelzimmer mit Frühstück.",
+   "heading": "Zimmerreservierung – Hotel am Hafen, Hamburg",
+   "fields": [
+    {
+     "n": 0,
+     "label": "Name",
+     "example": "Kenji Tanaka"
+    },
+    {
+     "n": 1,
+     "label": "Anzahl Personen",
+     "answer": [
+      "2",
+      "zwei",
+      "2 Personen"
+     ]
+    },
+    {
+     "n": 2,
+     "label": "Anreise am",
+     "answer": [
+      "12. Mai",
+      "12 Mai",
+      "12.05.",
+      "12.5.",
+      "12. mai"
+     ]
+    },
+    {
+     "n": 3,
+     "label": "Anzahl Nächte",
+     "answer": [
+      "3",
+      "drei",
+      "3 Nächte"
+     ]
+    },
+    {
+     "n": 4,
+     "label": "Zimmer (Einzelzimmer / Doppelzimmer)",
+     "answer": [
+      "Doppelzimmer"
+     ]
+    },
+    {
+     "n": 5,
+     "label": "Frühstück (ja / nein)",
+     "answer": [
+      "ja",
+      "mit Frühstück"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "type": "message",
+   "title": "Teil 2 · Nachricht",
+   "advice": "Schreiben Sie circa 30 Wörter. (10 Punkte)",
+   "minWords": 30,
+   "prompt": "Sie ziehen in eine neue Wohnung. Schreiben Sie eine Nachricht an Ihren Freund Markus.\n\n• Warum schreiben Sie?\n• Wann ist der Umzug?\n• Bitten Sie Markus um Hilfe.\n\nSchreiben Sie zu jedem Punkt ein bis zwei Sätze. Vergessen Sie nicht Anrede und Gruß.",
+   "points": [
+    "Grund: neue Wohnung",
+    "Zeit des Umzugs",
+    "Bitte um Hilfe"
+   ]
+  }
+ ]
+}

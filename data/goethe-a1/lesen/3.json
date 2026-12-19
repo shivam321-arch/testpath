@@ -1,0 +1,214 @@
+{
+ "id": "goethe-a1-lesen-3",
+ "exam": "goethe-a1",
+ "section": "lesen",
+ "number": 3,
+ "lang": "de-DE",
+ "title": "Goethe A1 Lesen · Übungstest 3",
+ "minutes": 25,
+ "parts": [
+  {
+   "title": "Teil 1",
+   "intro": "Lesen Sie die zwei Texte und die Aufgaben 1–5. Richtig oder Falsch?",
+   "passageTitle": "Zwei Nachrichten",
+   "passage": [
+    "Text 1 – E-Mail",
+    "Liebe Oma, vielen Dank für das Paket! Der Pullover ist sehr schön, aber ein bisschen zu groß. Am Sonntag komme ich zu dir. Ich bringe einen Kuchen mit. Viele Küsse, deine Lena",
+    "Text 2 – SMS",
+    "Hallo Max, ich bin noch im Büro. Der Termin dauert länger. Wir können erst um 20 Uhr essen. Kannst du bitte im Restaurant anrufen? Kuss, Sophie"
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 1–5. Richtig oder Falsch?",
+     "type": "select",
+     "options": [
+      "Richtig",
+      "Falsch"
+     ],
+     "questions": [
+      {
+       "n": 1,
+       "text": "Lena findet den Pullover schön.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Der Pullover ist sehr schön“"
+      },
+      {
+       "n": 2,
+       "text": "Der Pullover ist zu klein.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Er ist ein bisschen zu groß."
+      },
+      {
+       "n": 3,
+       "text": "Lena besucht ihre Oma am Sonntag.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Am Sonntag komme ich zu dir.“"
+      },
+      {
+       "n": 4,
+       "text": "Sophie ist zu Hause.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Sie ist noch im Büro."
+      },
+      {
+       "n": 5,
+       "text": "Max soll im Restaurant anrufen.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Kannst du bitte im Restaurant anrufen?“"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 2",
+   "intro": "Lesen Sie die Situationen 6–10 und die Anzeigen. Welche Anzeige passt: a oder b?",
+   "passageTitle": "Anzeigen",
+   "passage": [
+    "Lesen Sie zu jeder Aufgabe die zwei Anzeigen a und b rechts. Wählen Sie die passende Anzeige."
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 6–10. Kreuzen Sie an: a oder b.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 6,
+       "text": "Sie möchten Englisch lernen.",
+       "options": [
+        "a Sprachschule Global: Englisch, Spanisch, Französisch – alle Niveaus",
+        "b Musikschule: Gitarre und Klavier für Anfänger"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "Nur die Sprachschule hat Englisch."
+      },
+      {
+       "n": 7,
+       "text": "Sie suchen am Abend einen Babysitter.",
+       "options": [
+        "a Studentin (22) sucht Babysitter-Job, abends und am Wochenende",
+        "b Kita Sonnenschein: Montag bis Freitag 7–16 Uhr"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "Die Kita ist abends geschlossen."
+      },
+      {
+       "n": 8,
+       "text": "Sie möchten ein gebrauchtes Handy kaufen.",
+       "options": [
+        "a Handyreparatur – schnell und billig",
+        "b Verkaufe Smartphone, 2 Jahre alt, 120 €"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Nur b verkauft ein Handy."
+      },
+      {
+       "n": 9,
+       "text": "Sie möchten am Samstagabend mit Freunden tanzen gehen.",
+       "options": [
+        "a Tanzschule: Kurs für Paare, dienstags 19 Uhr",
+        "b Club Neon: Party jeden Freitag und Samstag ab 22 Uhr"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Der Club ist am Samstag offen."
+      },
+      {
+       "n": 10,
+       "text": "Sie brauchen einen Arzt für Ihre Zähne.",
+       "options": [
+        "a Zahnarztpraxis Dr. Becker – neue Patienten willkommen",
+        "b Augenarzt Dr. Hoffmann – Termine nach Vereinbarung"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "Der Zahnarzt ist für Zähne."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 3",
+   "intro": "Lesen Sie die Schilder und die Aufgaben 11–15. Richtig oder Falsch?",
+   "passageTitle": "Schilder",
+   "passage": [
+    "11 – In der Bibliothek: Bücher bitte bis 18 Uhr zurückgeben.",
+    "12 – Im Park: Hunde bitte an die Leine!",
+    "13 – An der Bäckerei: Sonntag 7–11 Uhr geöffnet.",
+    "14 – Im Kino: Kinder unter 6 Jahren: Eintritt frei.",
+    "15 – Am Bahnhof: Fahrkarten auch im Zug erhältlich."
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 11–15. Richtig oder Falsch?",
+     "type": "select",
+     "options": [
+      "Richtig",
+      "Falsch"
+     ],
+     "questions": [
+      {
+       "n": 11,
+       "text": "Sie können die Bücher bis 18 Uhr zurückgeben.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„bis 18 Uhr zurückgeben“"
+      },
+      {
+       "n": 12,
+       "text": "Hunde dürfen im Park frei laufen.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Hunde müssen an die Leine."
+      },
+      {
+       "n": 13,
+       "text": "Am Sonntag können Sie um 12 Uhr Brot kaufen.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Sonntags nur bis 11 Uhr."
+      },
+      {
+       "n": 14,
+       "text": "Ein Kind mit 4 Jahren bezahlt im Kino nichts.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "Unter 6 Jahren frei."
+      },
+      {
+       "n": 15,
+       "text": "Sie können eine Fahrkarte im Zug kaufen.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„auch im Zug erhältlich“"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

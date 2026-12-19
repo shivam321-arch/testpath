@@ -1,0 +1,214 @@
+{
+ "id": "goethe-a1-lesen-2",
+ "exam": "goethe-a1",
+ "section": "lesen",
+ "number": 2,
+ "lang": "de-DE",
+ "title": "Goethe A1 Lesen · Übungstest 2",
+ "minutes": 25,
+ "parts": [
+  {
+   "title": "Teil 1",
+   "intro": "Lesen Sie die zwei Texte und die Aufgaben 1–5. Richtig oder Falsch?",
+   "passageTitle": "Zwei Nachrichten",
+   "passage": [
+    "Text 1 – E-Mail",
+    "Hallo Lukas, seit Montag habe ich eine neue Arbeit in einem Hotel. Ich arbeite an der Rezeption, von 7 bis 15 Uhr. Die Kollegen sind sehr nett. Am Samstag habe ich frei. Wollen wir zusammen Fußball spielen? Dein Tom",
+    "Text 2 – Brief im Hausflur",
+    "Liebe Nachbarn, am Freitag feiere ich meinen 30. Geburtstag. Es wird vielleicht ein bisschen laut. Sie sind herzlich eingeladen! Ab 20 Uhr in Wohnung 3. Ihre Petra Lange"
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 1–5. Richtig oder Falsch?",
+     "type": "select",
+     "options": [
+      "Richtig",
+      "Falsch"
+     ],
+     "questions": [
+      {
+       "n": 1,
+       "text": "Tom arbeitet in einem Restaurant.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Er arbeitet in einem Hotel."
+      },
+      {
+       "n": 2,
+       "text": "Tom beginnt um 7 Uhr mit der Arbeit.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„von 7 bis 15 Uhr“"
+      },
+      {
+       "n": 3,
+       "text": "Tom möchte am Samstag Fußball spielen.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Am Samstag habe ich frei. Wollen wir zusammen Fußball spielen?“"
+      },
+      {
+       "n": 4,
+       "text": "Petra hat am Samstag Geburtstag.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Sie feiert am Freitag."
+      },
+      {
+       "n": 5,
+       "text": "Die Nachbarn können zur Party kommen.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Sie sind herzlich eingeladen!“"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 2",
+   "intro": "Lesen Sie die Situationen 6–10 und die Anzeigen. Welche Anzeige passt: a oder b?",
+   "passageTitle": "Anzeigen",
+   "passage": [
+    "Lesen Sie zu jeder Aufgabe die zwei Anzeigen a und b rechts. Wählen Sie die passende Anzeige."
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 6–10. Kreuzen Sie an: a oder b.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 6,
+       "text": "Sie möchten ein Fahrrad kaufen.",
+       "options": [
+        "a Fahrradverleih: Fahrräder für 10 € pro Tag",
+        "b Gebrauchte Fahrräder zu verkaufen, ab 80 €"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Beim Verleih kann man nur mieten."
+      },
+      {
+       "n": 7,
+       "text": "Sie möchten am Montagabend essen gehen.",
+       "options": [
+        "a Restaurant Roma – Dienstag bis Sonntag 12–23 Uhr, Montag Ruhetag",
+        "b Gasthaus zur Linde – täglich 11–22 Uhr"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Das Roma ist montags geschlossen."
+      },
+      {
+       "n": 8,
+       "text": "Sie suchen einen Job am Wochenende.",
+       "options": [
+        "a Bäckerei sucht Verkäufer/in, Samstag und Sonntag 6–12 Uhr",
+        "b Büro sucht Sekretär/in, Montag bis Freitag 8–16 Uhr"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "Nur die Bäckerei sucht für das Wochenende."
+      },
+      {
+       "n": 9,
+       "text": "Sie möchten mit Ihrem Kind Tiere sehen, aber wenig bezahlen.",
+       "options": [
+        "a Zoo: Erwachsene 18 €, Kinder 9 €",
+        "b Tierpark: Erwachsene 8 €, Kinder 4 €"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Der Tierpark ist billiger."
+      },
+      {
+       "n": 10,
+       "text": "Sie brauchen ein Zimmer für eine Nacht in Berlin.",
+       "options": [
+        "a Hostel Mitte: Zimmer ab 25 € pro Nacht",
+        "b WG-Zimmer in Berlin ab 1. März, 450 € im Monat"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "Das WG-Zimmer ist für einen Monat."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 3",
+   "intro": "Lesen Sie die Schilder und die Aufgaben 11–15. Richtig oder Falsch?",
+   "passageTitle": "Schilder",
+   "passage": [
+    "11 – In der Post: Pakete bitte am Schalter 3 abgeben.",
+    "12 – Am Café: Heute geschlossen. Morgen sind wir wieder für Sie da!",
+    "13 – Am Supermarkt: Neue Öffnungszeiten: Montag bis Samstag 7–22 Uhr.",
+    "14 – Im Schwimmbad: Kinder unter 10 Jahren nur mit Eltern.",
+    "15 – Im Hotel: Frühstück von 6:30 bis 10 Uhr im Erdgeschoss."
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 11–15. Richtig oder Falsch?",
+     "type": "select",
+     "options": [
+      "Richtig",
+      "Falsch"
+     ],
+     "questions": [
+      {
+       "n": 11,
+       "text": "Pakete geben Sie am Schalter 3 ab.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„Pakete bitte am Schalter 3 abgeben.“"
+      },
+      {
+       "n": 12,
+       "text": "Das Café ist heute geöffnet.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Heute geschlossen."
+      },
+      {
+       "n": 13,
+       "text": "Sie können am Samstag um 21 Uhr einkaufen.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "Samstag bis 22 Uhr."
+      },
+      {
+       "n": 14,
+       "text": "Ein Kind mit 8 Jahren darf allein schwimmen gehen.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Unter 10 Jahren nur mit Eltern."
+      },
+      {
+       "n": 15,
+       "text": "Das Frühstück ist im ersten Stock.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Im Erdgeschoss."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

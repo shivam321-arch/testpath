@@ -1,0 +1,100 @@
+{
+ "id": "goethe-a1-sprechen-3",
+ "exam": "goethe-a1",
+ "section": "sprechen",
+ "number": 3,
+ "lang": "de-DE",
+ "level": "A1",
+ "title": "Goethe A1 Sprechen · Übungstest 3",
+ "minutes": 15,
+ "parts": [
+  {
+   "n": 1,
+   "title": "Teil 1 · Sich vorstellen",
+   "note": "Stellen Sie sich vor. (3 Punkte)",
+   "items": [
+    {
+     "say": "Guten Tag. Bitte stellen Sie sich vor. Sagen Sie etwas zu diesen Punkten.",
+     "card": "Name? · Alter? · Land? · Wohnort? · Sprachen? · Beruf? · Hobby?",
+     "seconds": 75
+    },
+    {
+     "say": "Danke. Buchstabieren Sie bitte Ihren Vornamen.",
+     "seconds": 20
+    },
+    {
+     "say": "Und wie ist Ihre Hausnummer und Ihre Postleitzahl?",
+     "seconds": 20
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Teil 2 · Um Informationen bitten und Informationen geben",
+   "note": "Thema: Freizeit. (6 Punkte)",
+   "items": [
+    {
+     "say": "Thema Freizeit. Stellen Sie Ihrem Partner eine Frage mit diesem Wort.",
+     "card": "Thema: Freizeit — Sport",
+     "seconds": 20
+    },
+    {
+     "say": "Jetzt fragt Ihr Partner Sie: Was machst du gern in deiner Freizeit?",
+     "seconds": 25
+    },
+    {
+     "say": "Thema Freizeit. Stellen Sie Ihrem Partner eine Frage mit diesem Wort.",
+     "card": "Thema: Freizeit — Musik",
+     "seconds": 20
+    },
+    {
+     "say": "Jetzt fragt Ihr Partner Sie: Spielst du ein Instrument?",
+     "seconds": 25
+    },
+    {
+     "say": "Thema Freizeit. Stellen Sie Ihrem Partner eine Frage mit diesem Wort.",
+     "card": "Thema: Freizeit — Wochenende",
+     "seconds": 20
+    },
+    {
+     "say": "Jetzt fragt Ihr Partner Sie: Was machst du am Sonntag?",
+     "seconds": 25
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Teil 3 · Bitten formulieren und darauf reagieren",
+   "note": "(6 Punkte)",
+   "items": [
+    {
+     "say": "Formulieren Sie eine Bitte an Ihren Partner.",
+     "card": "🚲 Fahrrad leihen",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner bittet Sie: Kannst du bitte das Radio leiser machen?",
+     "seconds": 15
+    },
+    {
+     "say": "Formulieren Sie eine Bitte an Ihren Partner.",
+     "card": "✏️ Stift",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner bittet Sie: Gibst du mir bitte deine Telefonnummer?",
+     "seconds": 15
+    },
+    {
+     "say": "Formulieren Sie eine Bitte an Ihren Partner.",
+     "card": "🪟 Fenster zumachen",
+     "seconds": 20
+    },
+    {
+     "say": "Ihr Partner bittet Sie: Kannst du mich bitte morgen anrufen?",
+     "seconds": 15
+    }
+   ]
+  }
+ ]
+}

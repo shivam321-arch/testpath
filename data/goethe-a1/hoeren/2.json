@@ -1,0 +1,405 @@
+{
+ "id": "goethe-a1-hoeren-2",
+ "exam": "goethe-a1",
+ "section": "hoeren",
+ "number": 2,
+ "lang": "de-DE",
+ "title": "Goethe A1 Hören · Übungstest 2",
+ "minutes": 20,
+ "reviewMinutes": 2,
+ "parts": [
+  {
+   "title": "Teil 1",
+   "intro": "Sie hören kurze Gespräche. Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
+   "previewSeconds": 20,
+   "plays": 2,
+   "voices": {
+    "N": "male",
+    "A": "female",
+    "B": "male"
+   },
+   "script": [
+    [
+     "N",
+     "Nummer 1. Wann beginnt der Film?"
+    ],
+    [
+     "A",
+     "Beginnt der Film um acht?"
+    ],
+    [
+     "B",
+     "Nein, um halb neun. Um acht öffnet das Kino."
+    ],
+    [
+     "N",
+     "Nummer 2. Was isst der Mann?"
+    ],
+    [
+     "B",
+     "Ich nehme die Pizza, bitte."
+    ],
+    [
+     "A",
+     "Die Pizza ist leider aus."
+    ],
+    [
+     "B",
+     "Hm, dann den Fisch, bitte. Keine Suppe."
+    ],
+    [
+     "N",
+     "Nummer 3. Wie kommt die Frau zur Arbeit?"
+    ],
+    [
+     "B",
+     "Fährst du heute mit dem Auto zur Arbeit?"
+    ],
+    [
+     "A",
+     "Nein, das Auto ist kaputt. Und der Bus ist immer so voll. Ich fahre mit dem Fahrrad."
+    ],
+    [
+     "N",
+     "Nummer 4. An welchem Tag ist der Termin?"
+    ],
+    [
+     "A",
+     "Geht es am Mittwoch?"
+    ],
+    [
+     "B",
+     "Mittwoch habe ich leider keine Zeit. Und Donnerstag?"
+    ],
+    [
+     "A",
+     "Ja, Donnerstag um 10 Uhr ist gut."
+    ],
+    [
+     "N",
+     "Nummer 5. Wie viele Personen kommen zum Essen?"
+    ],
+    [
+     "A",
+     "Ich möchte einen Tisch reservieren. Wir sind vier Personen. Ach nein, meine Schwester kommt auch. Also fünf Personen."
+    ],
+    [
+     "N",
+     "Nummer 6. Welche Jacke kauft die Frau?"
+    ],
+    [
+     "A",
+     "Ich suche die rote Jacke in Größe M."
+    ],
+    [
+     "B",
+     "Rot haben wir leider nur noch in S. In M gibt es Blau oder Schwarz."
+    ],
+    [
+     "A",
+     "Gut, dann nehme ich die blaue."
+    ]
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 1–6. Kreuzen Sie an: a, b oder c.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 1,
+       "text": "Wann beginnt der Film?",
+       "options": [
+        "a um 19:30 Uhr",
+        "b um 20:00 Uhr",
+        "c um 20:30 Uhr"
+       ],
+       "answer": [
+        "c"
+       ],
+       "why": "Um acht öffnet das Kino, der Film beginnt um halb neun."
+      },
+      {
+       "n": 2,
+       "text": "Was isst der Mann?",
+       "options": [
+        "a Pizza",
+        "b Fisch",
+        "c Suppe"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Die Pizza ist aus, er nimmt den Fisch."
+      },
+      {
+       "n": 3,
+       "text": "Wie kommt die Frau zur Arbeit?",
+       "options": [
+        "a mit dem Bus",
+        "b mit dem Fahrrad",
+        "c mit dem Auto"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Das Auto ist kaputt, der Bus ist zu voll – sie fährt Fahrrad."
+      },
+      {
+       "n": 4,
+       "text": "An welchem Tag ist der Termin?",
+       "options": [
+        "a am Mittwoch",
+        "b am Donnerstag",
+        "c am Freitag"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Mittwoch geht nicht; sie nehmen Donnerstag um 10 Uhr."
+      },
+      {
+       "n": 5,
+       "text": "Wie viele Personen kommen zum Essen?",
+       "options": [
+        "a drei",
+        "b vier",
+        "c fünf"
+       ],
+       "answer": [
+        "c"
+       ],
+       "why": "Vier – und die Schwester kommt auch: fünf."
+      },
+      {
+       "n": 6,
+       "text": "Welche Jacke kauft die Frau?",
+       "options": [
+        "a eine rote",
+        "b eine blaue",
+        "c eine schwarze"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Rot gibt es nur in S; sie nimmt die blaue in M."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 2",
+   "intro": "Sie hören Durchsagen. Kreuzen Sie an: Richtig oder Falsch. Sie hören jeden Text einmal.",
+   "previewSeconds": 20,
+   "plays": 1,
+   "voices": {
+    "N": "male",
+    "A": "female"
+   },
+   "script": [
+    [
+     "N",
+     "Nummer 7."
+    ],
+    [
+     "A",
+     "Achtung, liebe Fahrgäste. Der Bus Nummer 12 fährt heute nicht. Bitte nehmen Sie die Straßenbahn, Linie 3."
+    ],
+    [
+     "N",
+     "Nummer 8."
+    ],
+    [
+     "A",
+     "Liebe Kunden, heute haben wir frische Erdbeeren: 500 Gramm nur 1 Euro 99. Sie finden die Erdbeeren in Gang 2."
+    ],
+    [
+     "N",
+     "Nummer 9."
+    ],
+    [
+     "A",
+     "Information zum Flug nach Paris: Der Flug startet heute nicht um 15 Uhr, sondern erst um 16 Uhr 30."
+    ],
+    [
+     "N",
+     "Nummer 10."
+    ],
+    [
+     "A",
+     "Das Stadtmuseum ist heute von 10 bis 17 Uhr geöffnet. Heute ist der Eintritt frei."
+    ]
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 7–10. Richtig oder Falsch?",
+     "type": "select",
+     "options": [
+      "Richtig",
+      "Falsch"
+     ],
+     "questions": [
+      {
+       "n": 7,
+       "text": "Heute fährt der Bus Nummer 12.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Der Bus 12 fährt heute nicht."
+      },
+      {
+       "n": 8,
+       "text": "Die Erdbeeren findet man in Gang 2.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "„… in Gang 2.“"
+      },
+      {
+       "n": 9,
+       "text": "Der Flug nach Paris startet später.",
+       "answer": [
+        "Richtig"
+       ],
+       "why": "Nicht um 15 Uhr, sondern um 16 Uhr 30."
+      },
+      {
+       "n": 10,
+       "text": "Man muss heute im Museum Eintritt bezahlen.",
+       "answer": [
+        "Falsch"
+       ],
+       "why": "Der Eintritt ist heute frei."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Teil 3",
+   "intro": "Sie hören Nachrichten am Telefon. Kreuzen Sie an: a, b oder c. Sie hören jeden Text zweimal.",
+   "previewSeconds": 20,
+   "plays": 2,
+   "voices": {
+    "N": "male",
+    "A": "female",
+    "B": "male"
+   },
+   "script": [
+    [
+     "N",
+     "Nummer 11."
+    ],
+    [
+     "A",
+     "Hallo, hier ist Claudia vom Sportverein. Das Treffen am Montag fällt leider aus. Wir treffen uns am Mittwoch um 18 Uhr."
+    ],
+    [
+     "N",
+     "Nummer 12."
+    ],
+    [
+     "A",
+     "Guten Tag, Herr Kaya, hier ist das Bürgeramt. Für Ihren Termin morgen bringen Sie bitte Ihren Pass mit. Ein Foto brauchen wir nicht."
+    ],
+    [
+     "N",
+     "Nummer 13."
+    ],
+    [
+     "B",
+     "Hallo Schatz, deine Brille ist nicht im Auto. Ich habe sie im Büro gefunden, auf deinem Schreibtisch."
+    ],
+    [
+     "N",
+     "Nummer 14."
+    ],
+    [
+     "A",
+     "Hallo, hier ist Mama. Oma kommt heute nicht um drei Uhr. Ihr Zug hat Verspätung. Sie kommt um vier Uhr. Kannst du sie abholen?"
+    ],
+    [
+     "N",
+     "Nummer 15."
+    ],
+    [
+     "B",
+     "Guten Tag, hier ist die Autowerkstatt Müller. Ihr Auto ist fertig. Die Reparatur kostet nicht 80 Euro, sondern 88 Euro. Sie können das Auto heute abholen."
+    ]
+   ],
+   "groups": [
+    {
+     "instructions": "Aufgaben 11–15. Kreuzen Sie an: a, b oder c.",
+     "type": "mcq",
+     "questions": [
+      {
+       "n": 11,
+       "text": "Wann ist das Treffen?",
+       "options": [
+        "a am Montag",
+        "b am Dienstag",
+        "c am Mittwoch"
+       ],
+       "answer": [
+        "c"
+       ],
+       "why": "Montag fällt aus; neues Treffen am Mittwoch."
+      },
+      {
+       "n": 12,
+       "text": "Was soll Herr Kaya mitbringen?",
+       "options": [
+        "a seinen Pass",
+        "b ein Foto",
+        "c Geld"
+       ],
+       "answer": [
+        "a"
+       ],
+       "why": "„Bitte bringen Sie Ihren Pass mit. Ein Foto brauchen wir nicht.“"
+      },
+      {
+       "n": 13,
+       "text": "Wo ist die Brille?",
+       "options": [
+        "a im Auto",
+        "b im Büro",
+        "c zu Hause"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "„… nicht im Auto, ich habe sie im Büro gefunden.“"
+      },
+      {
+       "n": 14,
+       "text": "Um wie viel Uhr kommt Oma?",
+       "options": [
+        "a um 15 Uhr",
+        "b um 16 Uhr",
+        "c um 17 Uhr"
+       ],
+       "answer": [
+        "b"
+       ],
+       "why": "Der Zug hat Verspätung: nicht um drei, sondern um vier."
+      },
+      {
+       "n": 15,
+       "text": "Was kostet die Reparatur?",
+       "options": [
+        "a 80 €",
+        "b 18 €",
+        "c 88 €"
+       ],
+       "answer": [
+        "c"
+       ],
+       "why": "„… nicht 80 Euro, sondern 88 Euro.“"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

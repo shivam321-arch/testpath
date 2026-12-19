@@ -48,13 +48,15 @@ export async function onRequestPost({ request, env }) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
   const payload = {
     contents: [{ role: "user", parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0.2, responseMimeType: "application/json", maxOutputTokens: 8192 },
+    generationConfig: { temperature: 0.2, responseMimeType: "application/json", maxOutputTokens: 8192,
+      thinkingConfig: { thinkingBudget: Number(env.GEMINI_THINKING ?? 0) } },   // no long "thinking": answers come much faster
   };
 
   for (let attempt = 0; attempt < 2; attempt++) {
     const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY }, body: JSON.stringify(payload) });
     if (r.status === 429 && attempt === 0) { await new Promise(s => setTimeout(s, 4000)); continue; }
     if (r.status === 429) return json({ error: "Too many people are checking right now. Please try again in a minute." }, 429);
+    if (r.status === 400 && payload.generationConfig.thinkingConfig) { delete payload.generationConfig.thinkingConfig; attempt--; continue; }   // model without this setting
     if (!r.ok) return json({ error: `The AI checker returned an error (${r.status}).`, detail: clip(await r.text(), 300) }, 502);
     const out = await r.json();
     const text = out?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";

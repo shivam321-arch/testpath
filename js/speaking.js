@@ -102,7 +102,7 @@ export async function runSpeaking(view, test, { onDone, inFull } = {}) {
   Voice.stop();
   if (!quit) await Voice.say("Thank you. That is the end of the speaking test.", examiner);
 
-  view.innerHTML = `<div class="center"><div class="spinner"></div><b>Checking your speaking…</b><p class="why">This usually takes 10–30 seconds.</p></div>`;
+  view.innerHTML = `<div class="center"><div class="spinner"></div><b>Checking your speaking…</b><p class="why">This can take up to a minute. Please keep this page open.</p></div>`;
   let fb = null, error = null;
   const spoken = transcript.filter(t => t.answer && t.answer.trim());
   if (!spoken.length) error = "No answers were recorded. Check that the microphone is allowed and try again.";

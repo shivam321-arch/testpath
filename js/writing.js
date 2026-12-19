@@ -67,7 +67,7 @@ export async function runWriting(view, test, { onDone, inFull } = {}) {
   async function finish() {
     if (finished) return; finished = true; timer.stop();
     const answers = test.tasks.map((t, i) => $(`#ans${i}`).value);
-    view.innerHTML = `<div class="center"><div class="spinner"></div><b>Checking your writing…</b><p class="why">This usually takes 10–30 seconds.</p></div>`;
+    view.innerHTML = `<div class="center"><div class="spinner"></div><b>Checking your writing…</b><p class="why">This can take up to a minute. Please keep this page open.</p></div>`;
     let fb = null, error = null;
     try {
       fb = await evaluate("ielts-writing", { tasks: test.tasks.map((t, i) => ({ n: t.n, prompt: t.prompt, chart: t.chart ? chartText(t.chart) : null, minWords: t.minWords, answer: answers[i], words: wordCount(answers[i]) })) });

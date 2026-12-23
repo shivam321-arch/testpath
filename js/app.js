@@ -1,5 +1,5 @@
 /* TestPath: pages and navigation. */
-import { $, $$, esc, loadJSON, store, fmtBand, roundBand, uid, Voice, toast, evaluate, isGoethe, praedikat } from "./core.js";
+import { $, $$, esc, loadJSON, store, fmtBand, roundBand, uid, Voice, toast, evaluate, isGoethe, praedikat, prefs } from "./core.js";
 import { runObjective, objectiveResultHTML } from "./objective.js";
 import { runWriting, writingResultHTML, goetheWritingResultHTML } from "./writing.js";
 import { runSpeaking, speakingResultHTML, goetheSpeakingResultHTML } from "./speaking.js";
@@ -59,10 +59,12 @@ async function home() {
         <span class="meta">${ready ? "Real exam timing" : "Being prepared"}</span>
         ${best ? `<span class="score">Best: ${ui.exam === "ielts" ? "band " + fmtBand(best.band) : best.band + (ui.section === "full" ? " / 100" : " / 25") + " points"}</span>` : ""}</a>`;
     }).join("")}</div>
+    <div class="langpick">Feedback language: <button data-lang="english" class="${prefs.lang === "english" ? "on" : ""}">English</button><button data-lang="hinglish" class="${prefs.lang === "hinglish" ? "on" : ""}">Hinglish</button></div>
     <p class="notice">TestPath is an independent practice tool. It is not connected to or endorsed by IELTS (British Council, IDP, Cambridge) or the Goethe-Institut. Scores are estimates to guide your practice, not official results.</p>`;
   $$(".exam-tab").forEach(b => b.onclick = () => { ui.exam = b.dataset.exam; ui.section = cat[ui.exam].sections[0].key; saveUI(); home(); });
   $$(".levels button").forEach(b => b.onclick = () => { ui.level = b.dataset.level; saveUI(); home(); });
   $$(".subtabs button").forEach(b => b.onclick = () => { ui.section = b.dataset.sec; saveUI(); home(); });
+  $$(".langpick button").forEach(b => b.onclick = () => { prefs.lang = b.dataset.lang; home(); toast(b.dataset.lang === "hinglish" ? "Feedback ab Hinglish mein aayega." : "Feedback will be in English."); });
 }
 
 const testPath = (exam, section, n) => `/data/${exam}/${section}/${n}.json`;
@@ -126,11 +128,13 @@ async function result(id) {
   if (sec === "full") {
     const order = ORDER(r.exam);
     body = `<div class="crit">${order.map(s => `<div><h5>${LABEL[s]}</h5><b>${r.parts[s].band == null ? "–" : de ? r.parts[s].band + " / 25" : fmtBand(r.parts[s].band)}</b>${r.parts[s].raw != null && KIND[s] === "objective" ? `<p>${r.parts[s].raw}/${r.parts[s].total} correct</p>` : ""}</div>`).join("")}</div>`;
+    body += mistakePatternHTML(r);
     for (const s of order) {
       const p = r.parts[s];
       body += `<h2 style="margin:26px 0 12px">${LABEL[s]}: ${p.band == null ? "–" : de ? p.band + " / 25 points" : "band " + fmtBand(p.band)}</h2>` + await bodyFor(s, p);
     }
   } else body = await bodyFor(sec, r);
+  body = (sec === "full" ? "" : mistakePatternHTML(r)) + body + planHTML(r);
   const pct = r.band ? r.band / max * 100 : 0;
   view.innerHTML = `
     <div class="result-head">
@@ -143,6 +147,17 @@ async function result(id) {
         <a class="btn ghost" href="#/">All tests</a>
       </div>
     </div>${body}`;
+  const mk = $("#mkplan");
+  if (mk) mk.onclick = async () => {
+    mk.disabled = true; mk.textContent = "Making your plan… (up to a minute)";
+    try {
+      const days = +($("#plandays")?.value || 10);
+      r.plan = await evaluate("plan", { exam: de ? `Goethe-Zertifikat ${r.exam.split("-")[1].toUpperCase()}` : "IELTS Academic", days, hours: 3, target: de ? "pass with gut or sehr gut" : "next half band or higher", results: planData(r) });
+      if (!Array.isArray(r.plan?.days)) throw new Error("The plan could not be made. Please try again.");
+      saveResult(r); result(r.id);
+    } catch (e) { toast(e.message, 5000); mk.disabled = false; mk.textContent = "Make my study plan"; }
+  };
+  $$("[data-plantask]").forEach(c => c.onchange = () => { r.planDone = { ...(r.planDone || {}), [c.dataset.plantask]: c.checked }; saveResult(r); });
   $("#pdf").onclick = () => { toast("Choose “Save as PDF” in the print window.", 3500); setTimeout(() => window.print(), 300); };
   const again = $("#again");
   if (again) again.onclick = async () => {
@@ -154,11 +169,53 @@ async function result(id) {
         : await evaluate("ielts-speaking", { transcript: r.transcript });
       if (sec === "writing" && r.feedback.tasks?.length === 2) r.band = roundBand((+r.feedback.tasks[0].band + 2 * +r.feedback.tasks[1].band) / 3);
       if (sec === "speaking" && r.feedback.criteria) r.band = roundBand(["FC", "LR", "GRA", "P"].reduce((a, k) => a + +r.feedback.criteria[k].band, 0) / 4);
-      const all = store.all().map(x => x.id === r.id ? r : x);
-      try { localStorage.setItem("testpath.results.v1", JSON.stringify(all)); } catch {}
-      result(r.id);
+      saveResult(r); result(r.id);
     } catch (e) { toast(e.message, 5000); again.disabled = false; again.textContent = "Check again"; }
   };
+}
+
+function saveResult(r) {
+  const all = store.all().map(x => x.id === r.id ? r : x);
+  try { localStorage.setItem("testpath.results.v1", JSON.stringify(all)); } catch {}
+}
+/* every AI correction in this result (writing and speaking), most useful first */
+function corrections(r) {
+  const fbs = r.section === "full" ? Object.values(r.parts || {}).map(p => p.feedback).filter(Boolean) : [r.feedback].filter(Boolean);
+  const out = [];
+  for (const fb of fbs) {
+    for (const t of fb.tasks || []) out.push(...(t.corrections || []));
+    for (const a of fb.answers || []) out.push(...(a.corrections || []));
+    out.push(...(fb.corrections || []));
+  }
+  return out.filter(c => c && c.original);
+}
+function mistakePatternHTML(r) {
+  const c = corrections(r);
+  if (!c.length) return "";
+  const count = {};
+  c.forEach(x => { const t = (x.type || "other").toLowerCase(); count[t] = (count[t] || 0) + 1; });
+  const top = Object.entries(count).sort((a, b) => b[1] - a[1]);
+  return `<div class="card"><h3>Your mistake pattern</h3>
+    <div class="pattern">${top.map(([t, n]) => `<span><b>${n}</b> ${esc(t)}</span>`).join("")}</div>
+    <p class="why">Fix the biggest group first: ${esc(top[0][0])} mistakes cost you the most marks in this test.</p>
+    <details open><summary>Mistakes to fix (${c.length})</summary><table class="key mistakes"><thead><tr><th>You wrote / said</th><th>Better</th><th>Why</th></tr></thead><tbody>
+    ${c.slice(0, 30).map(x => `<tr><td class="bad">${esc(x.original)}</td><td class="ok">${esc(x.improved)}</td><td class="why">${x.type ? `<span class="tag">${esc(x.type)}</span> ` : ""}${esc(x.reason || "")}</td></tr>`).join("")}
+    </tbody></table></details></div>`;
+}
+function planData(r) {
+  const one = (s, p) => {
+    const o = { section: s, score: p.band, correct: p.raw, total: p.total };
+    if (p.rows) { o.wrong = p.rows.filter(x => !x.ok).map(x => ({ q: x.n, part: x.part, given: x.given || "(blank)", correct: x.correct, spelling: !!x.spell })); }
+    if (p.feedback) o.feedback = { criteria: p.feedback.criteria || p.feedback.parts || (p.feedback.tasks || []).map(t => ({ task: t.n, band: t.band, criteria: t.criteria })), mistakes: corrections({ feedback: p.feedback }).slice(0, 15) };
+    return o;
+  };
+  return r.section === "full" ? { overall: r.band, sections: Object.entries(r.parts || {}).map(([s, p]) => one(s, p)) } : one(r.section, r);
+}
+function planHTML(r) {
+  if (!r.plan) return `<div class="card next noprint"><h3>Next step: your study plan</h3><p>Get a day-by-day plan made from the mistakes in this test.</p>
+    <div class="row">Days: <select id="plandays"><option>7</option><option selected>10</option><option>14</option></select> <button class="btn primary" id="mkplan">Make my study plan</button></div></div>`;
+  return `<div class="card"><h3>Your ${r.plan.days.length}-day study plan</h3><p>${esc(r.plan.focus || "")}</p>
+    ${r.plan.days.map((d, i) => `<div class="planday"><h4>Day ${i + 1}: ${esc(d.title || "")}</h4>${(d.tasks || []).map((t, j) => `<label><input type="checkbox" data-plantask="${i}-${j}" ${r.planDone?.[i + "-" + j] ? "checked" : ""}> ${esc(t)}</label>`).join("")}</div>`).join("")}</div>`;
 }
 
 function history() {

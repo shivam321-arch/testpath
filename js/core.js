@@ -49,6 +49,17 @@ export const fmtBand = b => (b == null || isNaN(b)) ? "–" : (Number.isInteger(
 
 /* ---------- answer checking ---------- */
 export const norm = s => String(s || "").toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9äöüß' ]+/g, " ").replace(/\s+/g, " ").trim();
+/* edit distance, used to spot answers that were right except for spelling */
+export function lev(a, b) {
+  let p = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = c; }
+  return p[b.length];
+}
+export function isSpellingSlip(q, given) {
+  if (!given || q.type === "mcq" || q.type === "select" || q.options) return false;
+  const g = norm(given);
+  return q.answer.some(a => { const x = norm(a); return x.length > 3 && /[a-zäöüß]/.test(x) && g !== x && lev(x, g) <= (x.length > 7 ? 2 : 1); });
+}
 export function isCorrect(q, given) {
   if (given == null || given === "") return false;
   return q.answer.some(a => norm(a) === norm(given) || norm(a).replace(/ /g, "") === norm(given).replace(/ /g, ""));
@@ -71,20 +82,33 @@ export class Countdown {
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- voices (free: the browser's own speech) ---------- */
+/* Voices: every line has a "role" (language + male/female + slot). If a recorded clip for that
+   role and text exists in audio/index.json it is played (natural voice); otherwise the browser voice speaks. */
+export function clipId(role, text) {
+  let h = 0x811c9dc5;
+  for (const b of new TextEncoder().encode(role + "|" + text)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, "0");
+}
 export const Voice = {
   list: [],
   ready: null,
+  clips: null,
+  audio: null,
   load() {
     if (this.ready) return this.ready;
-    this.ready = new Promise(res => {
+    const voices = new Promise(res => {
+      if (!("speechSynthesis" in window)) return res();
       const pick = () => { this.list = speechSynthesis.getVoices(); if (this.list.length) res(); };
       pick();
       speechSynthesis.onvoiceschanged = pick;
       setTimeout(res, 2500);
     });
+    const clips = fetch("audio/index.json?v=3").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => { this.clips = j || {}; });
+    this.ready = Promise.all([voices, clips]);
     return this.ready;
   },
-  supported: () => "speechSynthesis" in window,
+  supported() { return "speechSynthesis" in window || Object.keys(this.clips || {}).length > 0; },
+  hasClip(text, who) { if (window.__ttsLog) return true; return !!(who && this.clips && this.clips[clipId(who.role, text)]); },
   /* choose a voice by language and rough gender, preferring natural-sounding ones */
   choose(lang = "en-GB", kind = "female", slot = 0) {
     const L = this.list.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
@@ -94,21 +118,38 @@ export const Voice = {
     const maleRe = /male|man|ryan|thomas|george|daniel|oliver|guy|david|mark|james|conrad|killian|hans|stefan|markus/i;
     const g = pool.filter(v => (kind === "male" ? maleRe.test(v.name) && !/female/i.test(v.name) : femaleRe.test(v.name)));
     const choice = (g.length ? g : pool);
-    return choice[slot % Math.max(1, choice.length)] || null;
-    function score(v) { return (/natural|neural|online|google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1); }
+    return { role: `${lang.slice(0, 2).toLowerCase()}-${kind}-${slot % 4}`, voice: choice[slot % Math.max(1, choice.length)] || null, lang };
+    function score(v) { return (/natural|neural|online|google|premium|enhanced/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1); }
   },
-  /* speak one sentence; resolves when finished */
-  say(text, voice, rate = 0.95, lang = "en-GB") {
+  /* speak one line; resolves when finished */
+  say(text, who, rate = 0.95, lang = "en-GB") {
+    if (window.__ttsLog) window.__ttsLog.push([who ? who.role : "", text]);
+    const id = who && this.clips && this.clips[clipId(who.role, text)] ? clipId(who.role, text) : null;
+    if (id) return new Promise(res => {
+      const a = this.audio = new Audio(`audio/${id}.mp3`);
+      const t = setTimeout(done, (this.clips[id] + 4) * 1000);
+      function done() { clearTimeout(t); a.onended = a.onerror = null; res(); }
+      a.onended = a.onerror = done;
+      a.play().catch(() => { clearTimeout(t); this.audio = null; this.tts(text, who, rate, lang).then(res); });
+    });
+    return this.tts(text, who, rate, lang);
+  },
+  tts(text, who, rate, lang) {
     return new Promise(res => {
+      if (!("speechSynthesis" in window)) return setTimeout(res, 300);
       const u = new SpeechSynthesisUtterance(text);
+      const voice = who && who.voice;
       if (voice) u.voice = voice;
-      u.lang = voice?.lang || lang; u.rate = rate; u.pitch = 1;
+      u.lang = voice?.lang || who?.lang || lang; u.rate = rate; u.pitch = 1;
       const t = setTimeout(res, 4000 + text.length * 120);   // safety net if the browser never fires "end"
       u.onend = u.onerror = () => { clearTimeout(t); res(); };
       try { speechSynthesis.speak(u); } catch (e) { console.warn(e); clearTimeout(t); setTimeout(res, 300); }
     });
   },
-  stop() { try { speechSynthesis.cancel(); } catch {} },
+  stop() {
+    if (this.audio) { try { this.audio.pause(); this.audio.onended && this.audio.onended(); } catch {} this.audio = null; }
+    try { speechSynthesis.cancel(); } catch {}
+  },
 };
 export function sentences(text) {
   return (text.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g) || [text]).map(s => s.trim()).filter(Boolean);
@@ -146,8 +187,14 @@ export class Listener {
 export const wordCount = s => (String(s).trim().match(/[A-Za-zÀ-ÿ0-9'’-]+/g) || []).length;
 
 /* ---------- AI feedback (server function keeps the key secret) ---------- */
-export async function evaluate(kind, data) {
-  const r = await fetch("/api/evaluate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, data }) });
+/* feedback language chosen on the home page: "english" or "hinglish" */
+export const prefs = {
+  get lang() { try { return localStorage.getItem("testpath.feedbackLang") || "english"; } catch { return "english"; } },
+  set lang(v) { try { localStorage.setItem("testpath.feedbackLang", v); } catch {} },
+};
+export async function evaluate(kind, data, { timeout } = {}) {
+  const ctl = timeout ? AbortSignal.timeout(timeout) : undefined;
+  const r = await fetch("/api/evaluate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, data: { ...data, feedbackLang: prefs.lang } }), signal: ctl });
   let body = null; try { body = await r.json(); } catch {}
   if (!r.ok) throw new Error((body && body.error) || `The checker is not available right now (${r.status}).`);
   return body;

@@ -44,8 +44,19 @@ export async function runSpeaking(view, test, opts = {}) {
     $("#mic").classList.remove("rec");
     await Voice.say(q, examiner);
     if (quit) return;
+    const t0 = Date.now();
     const answer = await record(seconds);
-    transcript.push({ part, question: q, answer });
+    const secs = (Date.now() - t0) / 1000, words = (answer.match(/\S+/g) || []).length;
+    transcript.push({ part, question: q, answer, wpm: !typing && secs > 8 && words ? Math.round(words / secs * 60) : undefined });
+    return answer;
+  }
+  /* Part 3: the examiner asks a follow-up about what you just said (skipped quietly if the AI is slow) */
+  async function followUp(q, answer, seconds) {
+    if (quit || (answer.match(/\S+/g) || []).length < 6) return;
+    $("#live").textContent = "The examiner is thinking of a follow-up question…";
+    let fq = null;
+    try { fq = (await evaluate("followup", { question: q, answer }, { timeout: 14000 }))?.question; } catch {}
+    if (fq && !quit) await ask(String(fq).slice(0, 220), seconds, 3);
   }
 
   function record(seconds) {
@@ -98,7 +109,12 @@ export async function runSpeaking(view, test, opts = {}) {
     } else {
       if (part.n === 1) { $("#say").textContent = "Good morning. My name is Sarah and I'm your examiner today."; await Voice.say("Good morning. My name is Sarah and I'm your examiner today. In this first part, I'd like to ask you some questions about yourself.", examiner); }
       if (part.n === 3) await Voice.say("We've been talking about a useful skill you learned. I'd like to discuss with you one or two more general questions related to this.", examiner);
-      for (const q of part.questions) { if (quit) break; await ask(q, part.answerSeconds, part.n); await sleep(300); }
+      for (const [qi, q] of part.questions.entries()) {
+        if (quit) break;
+        const a = await ask(q, part.answerSeconds, part.n);
+        if (part.n === 3 && (qi === 0 || qi === 2)) await followUp(q, a || "", part.answerSeconds);
+        await sleep(300);
+      }
     }
   }
   Voice.stop();
@@ -121,13 +137,21 @@ export async function runSpeaking(view, test, opts = {}) {
   onDone(result);
 }
 
+function wpmNote(tr) {
+  const w = (tr || []).filter(t => t.wpm).map(t => t.wpm);
+  if (w.length < 2) return "";
+  const avg = Math.round(w.reduce((a, b) => a + b, 0) / w.length);
+  const msg = avg < 90 ? "This is slow. Band 7 speakers usually manage about 120–150 words a minute without long pauses. Practise speaking for 2 minutes without stopping." : avg < 120 ? "Fair, but a little slow. Aim for about 120–150 words a minute with fewer pauses." : "Good speed. Keep it natural and do not rush.";
+  return `<div class="card"><h3>Speaking speed: about ${avg} words per minute</h3><p>${msg}</p><p class="why">Pronunciation is only estimated, because the check uses the words the microphone heard.</p></div>`;
+}
 const CRIT = { FC: "Fluency & coherence", LR: "Lexical resource", GRA: "Grammar range & accuracy", P: "Pronunciation (estimated)" };
 export function speakingResultHTML(r) {
   const fb = r.feedback;
-  const transcriptHTML = `<div class="card transcript"><h3>What you said</h3>${(r.transcript || []).map(t => `<p><b>Q:</b> ${esc(t.question)}</p><p>${esc(t.answer || "— (no answer recorded)")}</p><hr style="border:0;border-top:1px solid #eef1f5">`).join("")}</div>`;
+  const transcriptHTML = `<div class="card transcript"><h3>What you said</h3>${(r.transcript || []).map(t => `<p><b>Q:</b> ${esc(t.question)}</p><p>${esc(t.answer || "— (no answer recorded)")}${t.wpm ? ` <span class="tag">${t.wpm} words/min</span>` : ""}</p><hr style="border:0;border-top:1px solid #eef1f5">`).join("")}</div>`;
   if (!fb) return `<div class="card"><h3>Your speaking could not be checked</h3><p>${esc(r.error || "")}</p></div>` + transcriptHTML;
   return `
     <div class="crit">${Object.keys(CRIT).map(k => fb.criteria[k] ? `<div><h5>${CRIT[k]}</h5><b>${esc(fb.criteria[k].band)}</b><p>${esc(fb.criteria[k].comment)}</p></div>` : "").join("")}</div>
+    ${wpmNote(r.transcript)}
     ${fb.nextBand ? `<div class="card next"><h3>To reach band ${esc(fb.nextBand.target)}</h3><ul>${(fb.nextBand.actions || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : ""}
     ${(fb.answers || []).length ? `<div class="card"><h3>Answer by answer</h3>${fb.answers.map(a => `
       <p><b>${esc(a.question)}</b></p><p class="why">${esc(a.feedback)}</p>

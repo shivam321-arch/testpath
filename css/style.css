@@ -174,3 +174,16 @@ table.key th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-s
   .card,.result-head,.crit div{box-shadow:none;break-inside:avoid}
 }
 .qbody input[type=text],.qbody select{display:block}
+.summary .sumrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.summary .sumrow>div{background:#f2f7f6;border-radius:10px;padding:8px 14px;min-width:90px}
+.summary .sumrow small{display:block;color:#5b6b78;font-size:12px}
+.summary .sumrow b{font-size:20px}
+.summary p.bad{color:#b42318;margin:6px 0}.summary p.ok{color:#127a4a;margin:6px 0}
+.tag{display:inline-block;font-size:11px;background:#fff1e6;color:#b54708;border-radius:6px;padding:1px 6px;margin-left:4px}
+.mistakes td{vertical-align:top}.mistakes td.bad{color:#b42318}.mistakes td.ok{color:#127a4a}
+.pattern{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.pattern span{background:#f2f4f7;border-radius:20px;padding:4px 12px;font-size:13px}
+.langpick{display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0}.langpick button{padding:4px 12px}
+.langpick button.on{background:#0f766e;color:#fff;border-color:#0f766e}
+.planday{border-top:1px solid #eef1f5;padding:10px 0}.planday h4{margin:0 0 6px}.planday label{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:14px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media print{.noprint{display:none!important}}

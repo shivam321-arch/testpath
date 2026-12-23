@@ -1,5 +1,5 @@
 /* Listening and Reading: real-exam style runner with automatic marking. */
-import { $, $$, esc, Countdown, Voice, sentences, sleep, isCorrect, rawToBand, uid, store, toast, isGoethe, goethePoints } from "./core.js";
+import { $, $$, esc, Countdown, Voice, sentences, sleep, isCorrect, isSpellingSlip, fmtBand, rawToBand, uid, store, toast, isGoethe, goethePoints } from "./core.js";
 
 function questionHTML(g, q) {
   const id = `q${q.n}`;
@@ -44,6 +44,7 @@ export function mark(test, answers) {
   const rows = [];
   for (const p of test.parts) for (const g of p.groups) for (const q of g.questions) {
     rows.push({ n: q.n, part: p.title, given: answers[q.n] || "", correct: q.answer[0], ok: isCorrect(q, answers[q.n]), why: q.why || "" });
+    const last = rows[rows.length - 1]; if (!last.ok) last.spell = g.type === "gap" && isSpellingSlip(q, last.given);
   }
   const raw = rows.filter(r => r.ok).length;
   return { raw, total: rows.length, band: isGoethe(test.exam) ? goethePoints(raw, rows.length) : rawToBand(test.section, raw), rows };
@@ -115,7 +116,7 @@ export async function runObjective(view, test, { onDone, inFull } = {}) {
   // ---- listening: play each part (some items twice for Goethe), with reading time before it ----
   $("#timer").textContent = "Audio";
   await Voice.load();
-  const narrator = Voice.choose(lang, "male", 1);
+  const narrator = Voice.choose(lang, "male", 3);
   const T = de
     ? { read: (a, b) => `Sie haben jetzt Zeit, die Aufgaben ${a} bis ${b} zu lesen.`, again: "Sie hören den Text noch einmal.", endPart: t => `Das ist das Ende von ${t}.`, end: m => `Das ist das Ende des Prüfungsteils Hören. Sie haben jetzt ${m} Minuten Zeit, Ihre Antworten zu kontrollieren.` }
     : { read: (a, b) => `First, you have some time to look at questions ${a} to ${b}.`, again: "Now listen again.", endPart: t => `That is the end of ${t}.`, end: m => `That is the end of the listening test. You now have ${m} minutes to check your answers.` };
@@ -144,7 +145,9 @@ export async function runObjective(view, test, { onDone, inFull } = {}) {
         for (const [who, text] of item) {
           if (finished) break;
           if (k > 0 && who === "N") { done++; continue; }      // don't repeat the item number
-          for (const sTxt of sentences(text)) { if (finished) break; await Voice.say(sTxt, voices[who] || narrator, 0.95, lang); }
+          const w = voices[who] || narrator;
+          if (Voice.hasClip(text, w)) await Voice.say(text, w, 0.95, lang);     // recorded line: play it whole
+          else for (const sTxt of sentences(text)) { if (finished) break; await Voice.say(sTxt, w, 0.95, lang); }
           done++; $("#pbar").style.width = (done / lines * 100) + "%";
           await sleep(250);
         }
@@ -168,6 +171,13 @@ export function objectiveResultHTML(r, test) {
   r.rows.forEach(x => { byPart[x.part] = byPart[x.part] || [0, 0]; byPart[x.part][1]++; if (x.ok) byPart[x.part][0]++; });
   const weakest = Object.entries(byPart).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0];
   const tips = [];
+  const spell = r.rows.filter(x => x.spell).length, blank = r.rows.filter(x => !x.given).length;
+  const de = isGoethe(r.exam);
+  const ifSpelled = spell ? (de ? goethePoints(r.raw + spell, r.total) : fmtBand(rawToBand(r.section, r.raw + spell))) : null;
+  const summary = `<div class="card summary"><div class="sumrow">${Object.entries(byPart).map(([k, v]) => `<div><small>${esc(k)}</small><b>${v[0]}/${v[1]}</b></div>`).join("")}</div>
+    ${spell ? `<p class="bad">${spell} answer${spell > 1 ? "s were" : " was"} wrong only because of spelling. With correct spelling your ${de ? "score" : "band"} would be <b>${ifSpelled}</b>${de ? " / 25" : ""}.</p>` : `<p class="ok">No marks were lost to spelling.</p>`}
+    ${blank ? `<p class="bad">${blank} question${blank > 1 ? "s were" : " was"} left blank.</p>` : ""}</div>`;
+  if (spell) tips.push("Make a spelling list of the words you got wrong and write each one 5 times. In the real exam, a spelling mistake = 0 marks.");
   if (r.rows.some(x => !x.ok && x.given && /[a-z]/i.test(x.given) && x.given.split(" ").length > 3)) tips.push("Some answers were too long. Always follow the word limit in the instructions.");
   if (r.rows.some(x => !x.ok && !x.given)) tips.push(`You left ${r.rows.filter(x => !x.given).length} answers blank. Never leave a blank: a guess costs nothing.`);
   if (weakest) tips.push(`Your weakest part was ${weakest[0]} (${weakest[1][0]}/${weakest[1][1]}). Practise this question type first.`);
@@ -178,11 +188,11 @@ export function objectiveResultHTML(r, test) {
     const nextRaw = nextBandRaw(r.section, r.band);
     if (nextRaw) tips.push(`For band ${nextRaw[1]}, you need about ${nextRaw[0]} correct answers, which is ${Math.max(0, nextRaw[0] - r.raw)} more than now.`);
   }
-  return `
+  return `${summary}
     <div class="card next"><h3>How to improve</h3><ul>${tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
     <div class="card"><h3>Answer key</h3>
       <table class="key"><thead><tr><th>#</th><th>Your answer</th><th>Correct answer</th><th></th><th>Why</th></tr></thead><tbody>
-      ${r.rows.map(x => `<tr><td>${x.n}</td><td>${esc(x.given || "—")}</td><td><b>${esc(x.correct)}</b></td><td class="${x.ok ? "ok" : "bad"}">${x.ok ? "✓" : "✗"}</td><td class="why">${esc(x.why)}</td></tr>`).join("")}
+      ${r.rows.map(x => `<tr><td>${x.n}</td><td>${esc(x.given || "—")}${x.spell ? ' <span class="tag">spelling</span>' : ""}</td><td><b>${esc(x.correct)}</b></td><td class="${x.ok ? "ok" : "bad"}">${x.ok ? "✓" : "✗"}</td><td class="why">${esc(x.why)}</td></tr>`).join("")}
       </tbody></table></div>
     ${test && (test.section === "listening" || test.section === "hoeren") ? `<div class="card transcript"><h3>Transcript</h3>${test.parts.map(p => `<h4>${esc(p.title)}</h4>${p.script.map(([w, t]) => `<p><b>${esc(w === "N" ? "Ansage" : w === "A" ? "Speaker 1" : "Speaker 2")}:</b> ${esc(t)}</p>`).join("")}`).join("")}</div>` : ""}
     ${wrong.length === 0 ? `<div class="card"><b>Perfect score!</b> Try the next test.</div>` : ""}`;
